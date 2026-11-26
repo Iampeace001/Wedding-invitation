@@ -1,0 +1,20 @@
+.nikkah-site .hall-scene{overflow:hidden;color:#a18437}
+.hall-scene:before{content:'';position:absolute;width:260px;height:160px;bottom:25px;border-radius:50%;background:radial-gradient(ellipse,#e8d9b529,transparent 75%);pointer-events:none}
+.walimah-hall{width:100%;max-width:440px;position:relative;z-index:1;overflow:visible}
+.hall-approach{stroke:#c5b489;opacity:.38}
+.hall-entry{stroke:#ad8e42}
+.hall-guests{stroke:#8e793e}
+.hall-guest{opacity:0;animation:guest-arrival var(--arrival-duration) linear var(--arrival-delay) infinite;animation-play-state:paused;will-change:transform,opacity}
+.guest-dress{stroke:#6b7c5a}
+.guest-clothing{fill:#f8f3e8}
+.guest-shadow{fill:#a48f5c;stroke:none;opacity:.13}
+.guest-figure{animation:guest-step .95s ease-in-out var(--step-delay) infinite;animation-play-state:paused}
+.guest-leg,.guest-arm{transform-box:fill-box;transform-origin:50% 0%;animation:guest-stride .95s ease-in-out var(--step-delay) infinite alternate;animation-play-state:paused}
+.guest-leg-right,.guest-arm-left{animation-direction:alternate-reverse}
+.hall-festoon{animation:hall-welcome-glow 4s ease-in-out infinite alternate;animation-play-state:paused}
+.walimah-hall.is-visible .hall-guest,.walimah-hall.is-visible .guest-figure,.walimah-hall.is-visible .guest-leg,.walimah-hall.is-visible .guest-arm,.walimah-hall.is-visible .hall-festoon{animation-play-state:running}
+@keyframes guest-arrival{0%{transform:translate(var(--start-x),var(--start-y)) scale(1.03);opacity:0}10%{opacity:1}78%{opacity:1}96%,100%{transform:translate(var(--end-x),-2px) scale(.56);opacity:0}}
+@keyframes guest-step{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-.8px)}}
+@keyframes guest-stride{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes hall-welcome-glow{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hall-guest{animation:none!important;transform:translate(calc(var(--start-x)*.5),18px) scale(.8);opacity:1;will-change:auto}.guest-figure,.guest-leg,.guest-arm,.hall-festoon{animation:none!important}}

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles.css';
-import Boat from './Boat.jsx';
+import WalimahHall from './WalimahHall.jsx';
 import { EVENT_TIMESTAMP, countdownParts } from './event.js';
 import { invitation, coupleName, fullCoupleName, venueMapUrl, calendarContent } from './invitation.js';
 import { copy } from './copy.js';
@@ -82,7 +82,7 @@ function App(){
             <a className="text-button" href={venueMapUrl(invitation.ceremony)} target="_blank" rel="noopener noreferrer">{t.directions}<span>✧</span></a>
           </article>
           <article className="event-card reveal">
-            <div className="illustration boat-scene"><Boat/></div><p className="eyebrow">{t.walimah}</p>
+            <div className="illustration hall-scene"><WalimahHall label={lang==='de'?'Ein Festsaal mit Gästen, die langsam zum Eingang gehen':'A celebration hall with guests gently walking toward the entrance'}/></div><p className="eyebrow">{t.walimah}</p>
             <h3>{invitation.reception.name}</h3><p className="venue-address">{invitation.reception.address}</p><p>{t.receptionText}</p>
             <p className="event-time">{t.receptionTime}</p>
             <a className="text-button" href={venueMapUrl(invitation.reception)} target="_blank" rel="noopener noreferrer">{t.directions}<span>✧</span></a>

@@ -2,7 +2,7 @@ export const copy = {
   en: {
     details:'The celebration', invitation:'Your invitation', rsvp:'RSVP', open:'Open the invitation',
     welcome:'We would be delighted by your gracious presence.', getting:'NIKKAH CEREMONY', families:'The families of',
-    request:'Joyfully request your presence to the Nikkah ceremony of their children',
+    request:'Joyfully invite you to celebrate their Nikkah ceremony',
     month:'JANUARY', weekday:'SATURDAY', at:'11:00 AM · NIGERIA TIME (WAT)', scroll:'Discover our day',
     countdown:'Every moment, closer to you', until:'UNTIL OUR NIKKAH', married:'Our forever has begun',
     past:'9 JANUARY 2027 · A DAY TO REMEMBER', days:'Days', hours:'Hours', minutes:'Minutes', seconds:'Seconds',
@@ -21,7 +21,7 @@ export const copy = {
   de: {
     details:'Die Feier', invitation:'Ihre Einladung', rsvp:'RSVP', open:'Einladung öffnen',
     welcome:'Wir würden uns sehr über Ihre Anwesenheit freuen.', getting:'NIKKAH-ZEREMONIE', families:'Die Familien von',
-    request:'Laden Sie herzlich zur Nikkah-Zeremonie ihrer Kinder ein',
+    request:'Laden Sie herzlich ein, ihre Nikkah-Zeremonie mitzufeiern',
     month:'JANUAR', weekday:'SAMSTAG', at:'11:00 UHR · NIGERIANISCHE ZEIT (WAT)', scroll:'Unseren Tag entdecken',
     countdown:'Mit jedem Moment näher', until:'BIS ZU UNSERER NIKKAH', married:'Unsere gemeinsame Zukunft hat begonnen',
     past:'9. JANUAR 2027 · EIN UNVERGESSLICHER TAG', days:'Tage', hours:'Stunden', minutes:'Minuten', seconds:'Sekunden',

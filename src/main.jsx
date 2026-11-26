@@ -60,8 +60,6 @@ function App(){
         <div className="hero-art"/><div className="hero-wash"/><FloralFrame className="hero-florals"/><Lanterns/>
         <div className="hero-content">
           <p className="bismillah" lang="ar" dir="rtl">{invitation.bismillah}</p>
-          <p className="family-label">{t.families}</p>
-          <p className="family-names"><span>{invitation.families[0]}</span><span className="family-and">&</span><span>{invitation.families[1]}</span></p>
           <p className="invitation-copy">{t.request}</p>
           <p className="eyebrow">{t.getting}</p>
           <h1 id="invitation-title" tabIndex="-1" aria-label={fullCoupleName}>

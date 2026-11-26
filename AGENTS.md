@@ -53,3 +53,9 @@ Run commands in this directory. Preserve the existing Site identity, approved in
 - No prayer submission destination/feed/backend is connected. The original prayer card remains design-only/null, and other submission constraints are unchanged.
 
 Latest design overrides: GuestMessages uses staggered speech bubbles over a blurred decorative garden/deep-green background, replacing the older testimonial cards. Hearts are decorative. Prayers use horizontal scrolling on phones, with a swipe hint and visible scrollbar; preserve desktop/tablet collages. All submission sources remain pending.
+
+## Deferred moderation decisions
+
+- Hide for already approved/public entries is a future consideration, not a feature to implement now.
+- Future successful submission confirmations should thank the guest without mentioning pending approval/moderation or promising immediate publication. Suggested wording: Thank you for sharing with us. Show it only after a real successful save.
+- Guest sign-in is not intended; a protected administrator-only login/page was discussed for future review. Managed storage/admin integration is not implemented. Do not treat this discussion as authorization to provision it.

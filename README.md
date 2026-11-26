@@ -77,3 +77,7 @@ Prayer submissions and their data source remain unconnected. The original closin
 On phones up to 600px, prayers are a horizontally scrollable single row with snapping, a scrollbar and a swipe hint, reducing the vertical page length. Desktop/tablet keep the layered collage. The focusable list also supports native keyboard scrolling.
 
 What you say about us now uses floating chat-style bubbles over a blurred decorative garden background with the forest-green overlay, small avatars/initials and decorative gold hearts. Eight labelled sample messages demonstrate it. Hearts do not submit reactions. Submission/data sources remain pending. These designs replace the earlier vertical phone prayer stack and testimonial-style message cards.
+
+## Future submission feedback
+
+Hide for removing already approved entries is deferred for later consideration. When real submissions are connected, successful guest feedback should be a neutral thank-you, without approval/moderation wording or a promise of immediate public display. Show success only after saving succeeds. A protected admin review page was discussed; it and managed storage are not implemented yet.

@@ -127,3 +127,14 @@ The user replaced the earlier testimonial-card reference with a floating chat-me
 The sample list now has eight shorter English/German messages with emojis, each explicitly labelled as a sample. No real guest data, submission links, storage or automatic feed was added. This supersedes the earlier alternating full-width testimonial-card layout; do not restore it. PrayerWall remains immediately before GuestMessages, with the newly committed horizontal carousel on phones up to 600px and the original desktop/tablet collage.
 
 Validation: production build passed. Browser checks verified desktop 1280px and mobile 390px bubble layouts, German at 320px without clipped text or page overflow, eight sample messages, prayer track overflow confined to its horizontal container, desktop prayer columns retained, and no console errors.
+
+## Future moderation preferences — recorded, not implemented
+
+The user discussed guest submissions without guest sign-in, with a separate protected administrator login/page for reviewing entries. Supabase was suggested as a managed service; no provider setup, admin account, database or moderation UI has been implemented or authorized by this discussion alone.
+
+Latest explicit preferences:
+- **Hide** (removing an already approved entry from public display) is to be considered later. Record it as a deferred feature; do not implement it now.
+- Guest-facing submission feedback must NOT say that a submission is awaiting approval or mention moderation. After a submission is actually saved successfully, use a neutral acknowledgement such as **Thank you for sharing with us.** Do not imply that the entry is already publicly visible.
+- Internal approval handling can still be separate from the public acknowledgement. Never show success before the real save succeeds; failed submissions must get truthful error feedback.
+
+These are future requirements only. Existing sample displays, null destination links, and the disabled attendance preview remain unchanged. No live submission/approval system is connected.

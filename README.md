@@ -30,6 +30,18 @@ The revised opening uses separate transparent flower-covered gate leaves, a stat
 
 The first invitation page uses ivory rose corners and a curved deep-green panel inspired by the user's later stationery reference. Its live text, calendar button, telephone links, and venue link are in `src/InvitationCover.jsx`; styles are in `src/cover.css`. See `COVER_ARTWORK.md` for the corner asset and its generation prompt.
 
+## Closing cards and future links
+
+The final two-by-two photo grid contains **Say something about us**, **Share memories**, **Explore**, and **Leave a prayer for us**. The user requested visual cards only at this stage. Add each supplied destination to its `href` in `src/guest-cards.js` when it is provided. With a null destination, the tile is intentionally noninteractive. Explore is intended for the couple's story and photos. There is no submission form, upload service, or guestbook backend.
+
+The decorative images are saved as `public/art/guest-words.webp`, `guest-memories.webp`, `guest-explore.webp`, and `guest-prayers.webp`. They do not depict the actual couple or venues. Exact built-in imagegen prompts are in `GUEST_CARD_ARTWORK.md`.
+
+## Continuing in a fresh session
+
+Open `C:\Users\Abdulmuiz\Documents\ChatGPT\wedding` or its `invitation` app directory and ask Codex to read `AGENTS.md` and `PROJECT_HANDOFF.md`. The root workspace also has an `AGENTS.md` pointing into this app. Preserve the project folder; no chat history is required to locate the current source, design decisions, pending links, or run commands.
+
+Commit every completed and verified change before starting the next one, as requested by the user. Check `git status` and `git log` when resuming. Run npm commands inside `invitation/`, not the outer workspace.
+
 ## Artwork provenance
 
 Generated with the built-in imagegen tool. Final prompt:

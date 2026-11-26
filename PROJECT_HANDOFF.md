@@ -1,5 +1,7 @@
 # Current project checkpoint
 
+Last reviewed: 26 November 2026. Start by reading `AGENTS.md`, this handoff, and `README.md`, then inspect `git status` and the current source. This document is the continuation record if the chat is cleared.
+
 The user's real invitation replaces the original Diana/Richard/Istanbul sample. Source: `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
 
 - Couple: Shukrat Abisola & Ahmad Ayoola.
@@ -19,3 +21,53 @@ The main invitation page after the envelope/gate sequence now follows the user's
 Run commands from this `invitation/` directory (`npm run dev`, `npm run build`). Main content: `src/invitation.js`, translations: `src/copy.js`, main app: `src/main.jsx`, theme: `src/nikkah.css`. Countdown and ICS derive from the same event start. Preserve the 11 AM WAT / 10 AM UTC conversion.
 
 Map links are venue-name searches, not verified pins. No guest-data backend. Do not invent directions, venue photographs, end times, dress codes, or additional programme items.
+
+## Four closing cards — latest completed feature
+
+The bottom section after the closing invitation and before the footer is a two-by-two grid of photographic tiles:
+
+1. **Say something about us** — gold rings on green velvet.
+2. **Share memories** — a cream photo album.
+3. **Explore** — a garden path; reserved for the couple's story and photos.
+4. **Leave a prayer for us** — prayer beads on green silk; this was the suggested fourth card.
+
+The user explicitly chose **design only for now** and will supply a destination/submission link for each card later. `src/guest-cards.js` contains the labels, images, and `href: null` values. The component renders articles when no URL is configured, and links only when a real destination is supplied. Do not add a guestbook, upload form, database, public submissions, mock confirmations, or invented personal content. The pictures are generated decorative still lifes, not photos of the couple or their actual venues.
+
+The feature was committed as `9791bcb` before the handoff updates. Remaining feature input: the four destination links. No other user answer is needed to keep the current design.
+
+## Source map
+
+| File | Purpose |
+| --- | --- |
+| `src/main.jsx` | Page sequence, GSAP opening, language state, replay, countdown rendering |
+| `src/invitation.js` | Actual event details, contacts, map queries, ICS generation |
+| `src/event.js` | Event timestamp, timezone, countdown calculation |
+| `src/copy.js` | English/German interface text |
+| `src/InvitationCover.jsx`, `src/cover.css` | First-page floral stationery and green detail panel |
+| `src/WalimahHall.jsx`, `src/walimah-hall.css` | Hall, moving guests, offscreen pause, motion preferences |
+| `src/NikkahArt.jsx` | Mosque and decorative SVG assets |
+| `src/GuestCards.jsx`, `src/guest-cards.css`, `src/guest-cards.js` | Final grid and future destination configuration |
+| `src/styles.css`, `src/nikkah.css` | Base and Nikkah theme styles |
+| `public/art/` | All project-bound image assets |
+| `ARTWORK.md`, `COVER_ARTWORK.md`, `GUEST_CARD_ARTWORK.md` | Generated artwork provenance and prompts |
+
+## Validation checkpoint
+
+- `npm run build` passed after the card addition.
+- Browser inspection verified the two-column desktop grid, all four images, exact English labels, no active card links, and a 390×844 mobile layout with no horizontal overflow.
+- German card labels fit within the mobile tiles. Browser console had no errors.
+- Prior checks covered the floral opening/replay, calendar download, RSVP `tel:` values, mosque/hall layout, guest motion and offscreen pause.
+- One-off Node checks verified January 9 is Saturday, 11 AM WAT equals 10 AM UTC, countdown rollover/expiry, and folded ICS content. The scripts are in outer `.tmp/` and are not required to run the app.
+- No new test framework was installed. Run checks appropriate to the next change rather than relying on this checkpoint indefinitely.
+
+## Hosting and session continuation
+
+- Site ID: `appgprj_6b08277f57b08191a0c11c6b46298549`; authoritative manifest: `.openai/hosting.json`.
+- Display title: **Shukrat & Ahmad — Nikkah Invitation**.
+- URL: https://diana-richard-garden-invitation.abdulsalamabdulmuiz.chatgpt.site
+- Owner-private access was last verified; preserve the audience. The original sample URL slug remains intentionally unchanged.
+- The four-card version is being prepared for publication in this session. A deployment returned as pending is not proof it is live; check current status if asked. Git log is the authority for the latest source checkpoint.
+- Never save short-lived Sites credentials in source or handoff files.
+- Local Vite dependency optimization previously hit sandbox filesystem restrictions. Production build plus `npm run preview` worked; an earlier user ENOENT error was simply running npm from the workspace root instead of `invitation/`.
+
+Suggested next-session prompt: “Read AGENTS.md and PROJECT_HANDOFF.md, inspect Git status, then continue the Shukrat & Ahmad Nikkah website. Commit each completed change before starting another.”

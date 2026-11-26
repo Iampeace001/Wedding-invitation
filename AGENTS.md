@@ -2,6 +2,17 @@
 
 Read `PROJECT_HANDOFF.md` for the current invitation details and `README.md` for setup.
 
+Read these documents and inspect current Git status at the start of every new session. Update the handoff when decisions or pending inputs change. Follow the user's current instructions over older references.
+
+## Current constraints
+
+- Keep the ivory, green, and gold palette; floral envelope/gates; curved first-page layout; and bottom-right replay icon. No audio control.
+- The family introduction and parent names were removed. Do not restore them from the source IV.
+- The event is January 9, 2027 at 11 AM WAT (10 AM UTC), using `src/invitation.js` and `src/event.js`.
+- Walimah uses `WalimahHall.jsx`, showing guests gently arriving at a hall; the former boat is no longer displayed.
+- The four closing cards are design only. Future destinations go in `src/guest-cards.js`; all are currently null. Do not invent links or add a submission backend. Explore is for the couple's story and photos.
+- Preserve Site identity and access; the existing URL still has its original sample slug.
+
 ## Commit workflow required by the user
 
 - Inspect Git status before starting a new change.

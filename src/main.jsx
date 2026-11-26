@@ -9,6 +9,7 @@ import { invitation, coupleName, fullCoupleName, venueMapUrl, calendarContent } 
 import { copy } from './copy.js';
 import { Mosque } from './NikkahArt.jsx';
 import InvitationCover from './InvitationCover.jsx';
+import GuestCards from './GuestCards.jsx';
 import './nikkah.css';
 import './cover.css';
 
@@ -101,6 +102,7 @@ function App(){
         <p className="closing-invitation">{t.closing}</p><Ornament className="ornament"/><p className="thanks">{t.thanks}</p>
         <button className="text-button" onClick={replay}>{t.replay}<span>✧</span></button>
       </div></section>
+      <GuestCards lang={lang}/>
     </main>
     <footer><span>S & A · NIKKAH 2027</span><span>{fullCoupleName}</span></footer>
     <button className="replay-button" aria-label={t.replay} title={t.replay} onClick={replay}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg></button>

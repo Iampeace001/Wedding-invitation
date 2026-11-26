@@ -20,7 +20,7 @@ The supplied Nikkah invitation is the source for the couple's names, venues, RSV
 
 `src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/German interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
 
-The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque is a decorative illustration, not a drawing of the actual venue. The moving boat remains decorative at the user's request.
+The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque and celebration hall are decorative illustrations, not drawings of the actual venues. The Walimah illustration shows a grand hall with guests gently approaching the entrance. It replaces the earlier boat, pauses its animations offscreen, and respects reduced-motion preferences.
 
 The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
 

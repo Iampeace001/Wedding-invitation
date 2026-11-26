@@ -22,6 +22,8 @@ The sound toggle plays an original, quiet synthesized chord, not the unidentifie
 
 The generated background is `public/art/bosphorus-garden.webp`. Typography uses Google Fonts with local browser fallbacks. The artwork is an interpretation of the video, not recovered original artwork. The opening can be skipped or replayed and respects reduced-motion preferences.
 
+The revised opening uses separate transparent flower-covered gate leaves, a stationary floral arbour behind them, and an ivory satin bow. It pauses on the floral entrance before opening, then moves into the matching floral invitation. See `ARTWORK.md` for the three additional generated assets and their exact prompts.
+
 ## Artwork provenance
 
 Generated with the built-in imagegen tool. Final prompt:

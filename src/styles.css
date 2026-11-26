@@ -6,3 +6,40 @@
 @media(max-height:720px) and (min-width:761px){.envelope-copy{padding-top:40px;transform:scale(.85)}.hero{min-height:920px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-height:650px){.envelope-copy{padding-top:20px;padding-bottom:50px}.envelope-copy>.eyebrow{font-size:10px}.envelope-copy .monogram{margin-top:14px;height:48px;font-size:44px}.envelope-copy h2{font-size:46px}.envelope-request{font-size:20px;margin:14px 0}.seal{width:70px;height:70px;margin-top:17px}.open-caption{margin-top:12px}.envelope-date{margin-top:22px}.envelope-note{display:none}.skip{bottom:8px}}
+
+/* The floral gates and the arbour behind them are separate depth layers. */
+.hero-art{filter:saturate(.7);background-size:cover;background-position:center 65%}
+.hero-wash{background:radial-gradient(ellipse at 50% 43%,#f7edf0eb 0%,#f8eef0b8 34%,#f8eef02b 70%)}
+.floral-frame{position:absolute;pointer-events:none;user-select:none;object-fit:fill;height:100%;width:100%;left:0;top:0}
+.hero-florals{z-index:1;opacity:.96}
+.hero-content{z-index:2;padding-top:clamp(180px,21vh,235px)}
+.hero{min-height:1090px;max-height:none}
+.hero-content .eyebrow{letter-spacing:3px}
+.hero .monogram{margin:14px 0 8px}
+.hero h1{font-size:clamp(64px,6vw,88px)}
+.scroll-link{z-index:3}
+.intro-garden{filter:saturate(.72);transform-origin:center 55%}
+.intro-arbour{z-index:1;object-fit:fill;opacity:.9}
+.gate-stage{inset:auto;left:50%;top:50%;width:min(98vw,calc(98svh * .6667));height:98svh;max-height:1350px;max-width:900px;transform:translate(-50%,-50%);perspective:1700px;z-index:2;isolation:isolate}
+.gate{top:0;bottom:0;width:50%;overflow:hidden;filter:drop-shadow(0 5px 9px #61504326);transform-style:preserve-3d;will-change:transform;backface-visibility:visible}
+.gate img{position:absolute;top:0;width:200%;height:100%;max-width:none;object-fit:fill;pointer-events:none}
+.gate-left{left:0;transform-origin:0 50%}.gate-right{right:0;transform-origin:100% 50%}
+.gate-left img{left:0}.gate-right img{right:0}
+.ribbon{z-index:4;top:51%;width:100%;height:auto;aspect-ratio:1.5;filter:drop-shadow(0 8px 9px #574a3b26);transform:translate(-50%,-35%);pointer-events:none}
+.ribbon img{width:100%;height:100%;object-fit:contain;display:block}
+.gate-caption{position:absolute;top:25%;left:15%;width:70%;text-align:center;z-index:3;opacity:0;color:#fff9f1;text-shadow:0 1px 7px #5c4b43a6;pointer-events:none}
+.gate-caption>.eyebrow{font-size:clamp(9px,1.2vw,13px);letter-spacing:3px;margin-bottom:15px}
+.gate-caption>span{display:block;font-family:var(--script);font-size:clamp(42px,5vw,70px);line-height:1.2}
+.gate-caption>span.caption-and{font-size:25px;line-height:1;margin:3px 0}
+.intro-paper{background-image:url('/art/floral-arbour.webp'),linear-gradient(125deg,#e8d5d0,#f2e4df 48%,#e9d6d1);background-size:100% 100%;background-position:center;opacity:1}
+.intro-paper:after{background:linear-gradient(0deg,#f1e0da88,#f1e4df11);}
+.envelope-flap{background:linear-gradient(155deg,#e2ceca,#f8ebe3 65%,#decbc5);box-shadow:0 10px 20px #6c554526}
+.envelope-pocket{background:linear-gradient(145deg,transparent 49.7%,#c9afa755 50%,transparent 50.3%),linear-gradient(215deg,transparent 49.7%,#c9afa755 50%,transparent 50.3%),radial-gradient(ellipse at 50% 80%,#f4e6df,#e8d3cc);}
+.envelope-pocket:after{content:'';position:absolute;inset:0;opacity:.16;background-image:url('/art/floral-arbour.webp');background-size:100% 100%;filter:grayscale(1);mix-blend-mode:multiply}
+.envelope-copy{text-shadow:0 1px 0 #fff8f0aa}
+.countdown{overflow:hidden}.countdown:before,.countdown:after{content:'';position:absolute;top:0;bottom:0;width:clamp(70px,15vw,230px);background:url('/art/floral-arbour.webp') left center/auto 160% no-repeat;opacity:.32;pointer-events:none}.countdown:before{left:0}.countdown:after{right:0;transform:scaleX(-1)}.countdown>.reveal{position:relative;z-index:1}
+@media(min-width:1000px){.hero-florals,.intro-arbour{width:min(100%,1150px);left:50%;transform:translateX(-50%)}.intro-arbour{transform-origin:center}.hero-art{background-position:center 74%}.hero-content{padding-top:220px}.hero-wash{background:radial-gradient(ellipse at 50% 43%,#f7edf0f0 0%,#f8eef0c7 28%,#f8eef02b 65%)}}
+@media(max-width:760px){.hero{min-height:1020px}.hero-content{padding:185px 47px 110px}.hero h1{font-size:57px;line-height:1.15}.hero h1>span{margin:0 3px}.hero .monogram{height:65px;margin-top:13px;margin-bottom:5px}.invitation-copy{font-size:18px;margin:16px 0 23px}.venue-intro{font-size:32px}.hero-florals{object-fit:fill}.hero-art{background-size:auto 100%}.time-label{font-size:10px;line-height:1.8}.gate-caption{top:26%}.gate-caption>span{font-size:46px}.gate-caption>.eyebrow{font-size:9px;letter-spacing:1.5px}.intro-arbour{object-fit:cover}.ribbon{width:110%}.countdown:before,.countdown:after{opacity:.18}.envelope-copy{padding-left:40px;padding-right:40px}}
+@media(max-width:360px){.hero-content{padding-left:43px;padding-right:43px}.hero h1{font-size:50px}.hero-content>.eyebrow{font-size:9px;letter-spacing:1.8px}.envelope-copy h2{font-size:43px}}
+.gate-caption{top:23%}.gate-caption>.eyebrow{margin-bottom:10px}.gate-caption>span{font-size:clamp(38px,4vw,52px);line-height:1.12}.gate-caption>span.caption-and{font-size:21px;margin:2px 0}
+@media(max-width:760px){.gate-caption{top:22%}.gate-caption>span{font-size:40px}.hero-content{padding-left:55px;padding-right:55px}}

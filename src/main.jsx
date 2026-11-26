@@ -18,16 +18,16 @@ function FloralFrame({className=''}) { return <img className={`floral-frame ${cl
 function Building() {return <svg viewBox="0 0 500 220" className="building" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.2"><path d="M35 192h430M55 185V66h390v119M45 66h410L425 49H75zM220 49V26h60v23M228 26l22-17 22 17M250 9V0M53 91h394M53 151h394M50 175h400M205 185v-48q45-36 90 0v48M223 185v-45q27-20 54 0v45"/>{Array.from({length:12},(_,i)=>65+i*32).map(x=><g key={x}><path d={`M${x} 99v40h17V99zM${x} 70v14h17V70z`}/>{(x<190||x>300)&&<path d={`M${x} 159v23h17v-23z`}/>}</g>)}</g></svg>}
 function App(){
   const [lang,setLang]=useState('en'); const t=copy[lang];
-  const [opened,setOpened]=useState(false); const [opening,setOpening]=useState(false); const [sound,setSound]=useState(false); const [saved,setSaved]=useState(false);
+  const [opened,setOpened]=useState(false); const [opening,setOpening]=useState(false); const [saved,setSaved]=useState(false);
   const [now,setNow]=useState(Date.now());
-  const root=useRef(null), intro=useRef(null), audio=useRef(null), timeline=useRef(null), openButton=useRef(null);
+  const root=useRef(null), intro=useRef(null), timeline=useRef(null), openButton=useRef(null);
   const target=new Date('2026-07-23T18:00:00+03:00').getTime(); const distance=Math.max(0,target-now);
   const values=[Math.floor(distance/86400000),Math.floor(distance/3600000)%24,Math.floor(distance/60000)%60,Math.floor(distance/1000)%60];
   useEffect(()=>{const id=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(id)},[]);
   useEffect(()=>{document.documentElement.lang=lang},[lang]);
   useEffect(()=>{document.body.style.overflow=opened?'':'hidden';return()=>{document.body.style.overflow=''}},[opened]);
   useEffect(()=>{if(!opened)return;const ctx=gsap.context(()=>{gsap.utils.toArray('.reveal').forEach(el=>gsap.from(el,{y:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:32,opacity:0,duration:1.1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}))},root);return()=>ctx.revert()},[opened]);
-  useEffect(()=>()=>{timeline.current?.kill();audio.current?.close()},[]);
+  useEffect(()=>()=>{timeline.current?.kill()},[]);
   function finish(){timeline.current?.kill();setOpened(true);setOpening(false);window.scrollTo(0,0);setTimeout(()=>document.querySelector('#invitation-title')?.focus({preventScroll:true}),50)}
   function open(){if(opening)return;setOpening(true);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced){finish();return;}
     timeline.current=gsap.timeline({onComplete:finish})
@@ -44,7 +44,6 @@ function App(){
       .to('.intro-arbour',{scale:1.035,duration:3,ease:'power1.inOut'},4.4)
       .to(intro.current,{opacity:0,duration:1},6.8);
   }
-  async function toggleSound(){if(sound){await audio.current?.suspend();setSound(false);return}try{if(!audio.current){const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();audio.current=ac;const master=ac.createGain();master.gain.value=.035;master.connect(ac.destination);[174.61,220,261.63,349.23,440].forEach((frequency,i)=>{const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=frequency;gain.gain.value=i<3?.2:.08;osc.connect(gain);gain.connect(master);osc.start()})}await audio.current.resume();setSound(true)}catch{setSound(false)}}
   function calendar(){const data='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Diana and Richard//Wedding//EN\r\nBEGIN:VEVENT\r\nUID:diana-richard-20260723@wedding.example\r\nDTSTAMP:20260101T000000Z\r\nDTSTART:20260723T150000Z\r\nSUMMARY:Diana and Richard Wedding\r\nLOCATION:The Peninsula Hotel Istanbul\r\nDESCRIPTION:Wedding celebration at six in the evening (Istanbul time).\r\nEND:VEVENT\r\nEND:VCALENDAR';const url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='diana-richard-wedding.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setSaved(true);setTimeout(()=>setSaved(false),3000)}
   function replay(){window.scrollTo({top:0,behavior:'instant'});setOpened(false);setOpening(false);setTimeout(()=>openButton.current?.focus(),30)}
   return <div ref={root}>
@@ -56,7 +55,7 @@ function App(){
       <section className="closing section-pad"><div className="reveal"><Monogram/><p className="eyebrow">{t.footer}</p><h2>Diana & Richard</h2><p>23 July 2026 · Istanbul</p><button className="text-button" onClick={replay}>{t.replay}<span>✧</span></button></div></section>
     </main>
     <footer><span>D & R · 2026</span><span>{t.note}</span></footer>
-    <button className={`sound-button ${sound?'playing':''}`} aria-label={sound?t.soundOff:t.soundOn} aria-pressed={sound} onClick={toggleSound}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>{sound?<><path d="M16 8q5 4 0 8M19 5q8 7 0 14"/></>:<path d="m17 10 5 5m0-5-5 5"/>}</svg></button>
+    <button className="replay-button" aria-label={t.replay} title={t.replay} onClick={replay}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg></button>
     {!opened&&<div className="intro" ref={intro} role="dialog" aria-modal="true" aria-label={t.invitation}><div className="intro-garden"/><FloralFrame className="intro-arbour"/><div className="gate-stage"><Gate side="left"/><Gate side="right"/><div className="gate-caption" aria-hidden="true"><p className="eyebrow">{t.getting}</p><span>Diana</span><span className="caption-and">&</span><span>Richard</span></div><div className="ribbon" aria-hidden="true"><img src="/art/ivory-satin-bow.webp" alt="" draggable="false"/></div></div><div className="intro-paper"/><div className="envelope-flap"/><div className="envelope-pocket"/><div className="envelope-copy"><p className="eyebrow">A WEDDING INVITATION</p><Monogram/><h2>Diana & Richard</h2><p className="envelope-request">Requests the pleasure<br/>of your company</p><button ref={openButton} className="seal" onClick={open} disabled={opening} aria-label={t.open}>D<span>&</span>R</button><p className="open-caption">{t.open}</p><span className="envelope-date">23 JULY 2026 · ISTANBUL</span><p className="envelope-note">{t.welcome}</p></div><div className="intro-language languages">{['en','de'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div><button className="skip" onClick={finish}>{t.skip}</button></div>}
   </div>
 }

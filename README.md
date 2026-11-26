@@ -1,6 +1,6 @@
 # Diana & Richard — wedding website
 
-A responsive React + Vite website with a GSAP envelope and gate opening, scrolling event details, English/German translations, an event countdown, an ICS calendar download, location link, and optional original synthesized ambient sound.
+A responsive React + Vite website with a GSAP envelope and gate opening, scrolling event details, English/German translations, an event countdown, an ICS calendar download, location link, and a floating replay control.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ npm run preview
 
 The source video supplies the sample names and July 23, 2026 event date. Since that date is past, the countdown correctly displays a celebratory message. Change the event timestamp, displayed date strings, and ICS content in `src/main.jsx` together when personalizing. The location link opens Google Maps. No RSVP data is collected.
 
-The sound toggle plays an original, quiet synthesized chord, not the unidentified music in the video. Browser sound begins only after a deliberate button press.
+The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
 
 The generated background is `public/art/bosphorus-garden.webp`. Typography uses Google Fonts with local browser fallbacks. The artwork is an interpretation of the video, not recovered original artwork. The opening can be skipped or replayed and respects reduced-motion preferences.
 

@@ -71,3 +71,9 @@ The Say something about us submission destination/data feed is still pending. No
 **Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using a layered collage of ivory prayer cards with green/gold footer bands. Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/German). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
 
 Prayer submissions and their data source remain unconnected. The original closing card is still design-only until the user supplies the destination. Detailed design and checks are in PROJECT_HANDOFF.md.
+
+## Latest mobile and message layouts
+
+On phones up to 600px, prayers are a horizontally scrollable single row with snapping, a scrollbar and a swipe hint, reducing the vertical page length. Desktop/tablet keep the layered collage. The focusable list also supports native keyboard scrolling.
+
+What you say about us now uses floating chat-style bubbles over a blurred decorative garden background with the forest-green overlay, small avatars/initials and decorative gold hearts. Eight labelled sample messages demonstrate it. Hearts do not submit reactions. Submission/data sources remain pending. These designs replace the earlier vertical phone prayer stack and testimonial-style message cards.

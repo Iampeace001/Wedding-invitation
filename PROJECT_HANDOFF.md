@@ -119,3 +119,11 @@ Validation: production build passed. Browser checks confirmed six cards, correct
 ## Mobile prayer layout update
 
 At the user's request, prayers at widths up to 600px now use a single horizontal swipe track instead of a vertical stack. All records remain in one row with scroll snapping, a visible scrollbar, a swipe hint, and keyboard-focusable list. No automatic scrolling. Desktop/tablet collage remains unchanged. Production build passed; browser at 390px confirmed all six cards share one row, the track scrolls horizontally, and the page itself has no horizontal overflow. This supersedes the earlier single-column phone layout description.
+
+## Floating guest-message wall — latest design
+
+The user replaced the earlier testimonial-card reference with a floating chat-message collage. GuestMessages.jsx/guest-messages.css now use staggered tilted speech bubbles, small external circular avatar/initials, gold decorative heart badges and an atmospheric blurred garden background under a deep-green overlay. The existing guest-explore.webp is reused decoratively; it is not an actual venue/couple photo. Hearts are static decoration, not working like/reaction controls. Names and full message text still render safely, including line breaks and wrapped words.
+
+The sample list now has eight shorter English/German messages with emojis, each explicitly labelled as a sample. No real guest data, submission links, storage or automatic feed was added. This supersedes the earlier alternating full-width testimonial-card layout; do not restore it. PrayerWall remains immediately before GuestMessages, with the newly committed horizontal carousel on phones up to 600px and the original desktop/tablet collage.
+
+Validation: production build passed. Browser checks verified desktop 1280px and mobile 390px bubble layouts, German at 320px without clipped text or page overflow, eight sample messages, prayer track overflow confined to its horizontal container, desktop prayer columns retained, and no console errors.

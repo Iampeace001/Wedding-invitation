@@ -30,14 +30,15 @@ export default function GuestMessages({ lang, messages = sampleGuestMessages }) 
         const name = localise(entry.name, lang) || t.guest;
         return <li key={entry.id} className="guest-message-slot reveal">
           <article className="guest-message-card">
-            <header className="guest-message-header">
+            <blockquote>{localise(entry.message, lang)}</blockquote>
+            <div className="guest-message-signature">
+              <span className="guest-message-name">{name}</span>
+              {entry.isSample && <span className="guest-message-sample">{t.sample}</span>}
+            </div>
               <span className="guest-message-avatar" aria-hidden="true">
                 {entry.avatar ? <img src={entry.avatar} alt="" loading="lazy" decoding="async"/> : initialsFor(name)}
               </span>
-              <div className="guest-message-author"><h3>{name}</h3><p>{entry.isSample ? t.sample : t.guest}</p></div>
-              <span className="guest-message-quote" aria-hidden="true">“</span>
-            </header>
-            <blockquote>{localise(entry.message, lang)}</blockquote>
+            <span className="guest-message-heart" aria-hidden="true">♥</span>
           </article>
         </li>;
       })}

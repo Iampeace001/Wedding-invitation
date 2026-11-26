@@ -41,13 +41,15 @@ Run commands in this directory. Preserve the existing Site identity, approved in
 
 ## Guest messages
 
-- `GuestMessages.jsx` after the memory gallery displays Say something about us entries in alternating ivory/soft-green tilted message cards, matching the latest reference within the existing palette.
-- `guest-messages.js` contains four explicitly labelled sample wishes. Do not call these real guest submissions. Future messages can be supplied via the messages prop; display full text safely, with initials when no avatar is available.
+- `GuestMessages.jsx` after the memory gallery displays Say something about us entries in floating chat-style bubbles with avatars/initials and decorative hearts, matching the latest reference within the existing palette.
+- `guest-messages.js` contains eight explicitly labelled sample wishes. Do not call these real guest submissions. Future messages can be supplied via the messages prop; display full text safely, with initials when no avatar is available.
 - The user has not supplied the submission destination/data feed. Do not add a backend or fake automatic updates. The original Say something about us card is still design-only/null, and the attendance form remains a disabled preview.
 
 ## Prayer wall
 
 - `PrayerWall.jsx` sits after MemoriesGallery and immediately before GuestMessages, following the user's requested placement after Explore and before What you say about us.
-- Keep its layered angled ivory cards, gold/green footer bands, and responsive 3/2/1-column layouts. Source data: prayers.js; styles: prayer-wall.css.
+- Keep its layered angled ivory cards, gold/green footer bands, and desktop/tablet collage and horizontal phone carousel (up to 600px). Source data: prayers.js; styles: prayer-wall.css.
 - Six labelled example duas preview the display; do not describe them as actual submissions or scripture quotes. Future approved records can be passed through the prayers prop.
 - No prayer submission destination/feed/backend is connected. The original prayer card remains design-only/null, and other submission constraints are unchanged.
+
+Latest design overrides: GuestMessages uses staggered speech bubbles over a blurred decorative garden/deep-green background, replacing the older testimonial cards. Hearts are decorative. Prayers use horizontal scrolling on phones, with a swipe hint and visible scrollbar; preserve desktop/tablet collages. All submission sources remain pending.

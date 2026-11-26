@@ -93,3 +93,13 @@ The user supplied an overlapping/tilted card reference and requested shared memo
 Every print opens an in-site photo viewer with an uncropped image, caption, next/previous buttons, arrow-key navigation, Escape/close/backdrop dismissal and focus restoration. No uploads, backend, local storage or submission endpoint were added. The four closing cards still have null destinations, and the attendance form remains design-only. Real sharing/submission links and a data feed are still pending user input.
 
 Validation: production build passed; browser checks confirmed all four images load, photo enlargement/navigation/wraparound, Escape and focus restoration, 1280px desktop layout, 390px mobile collage/viewer, German text at 320px without horizontal overflow, and no browser console errors. Styles are in `src/memories-gallery.css`. Reduced-motion removes hover transition animation. Image provenance remains in `GUEST_CARD_ARTWORK.md`.
+
+## Say something about us — message display
+
+The user requested that words submitted through **Say something about us** appear in the style of their stacked testimonial-card reference. `src/GuestMessages.jsx` now renders a dedicated **What you say about us** section at `#guest-messages`, after the memory gallery and before the footer. Cards alternate soft green and ivory, tilt gently in opposite directions, and show a circular avatar/initials, guest name, message and gold decorative quotation mark. They do not imply star ratings or customer reviews.
+
+`src/guest-messages.js` supplies four explicitly labelled sample wishes. These are examples, not actual submissions. The component accepts a messages prop. Records have id, name, message, optional avatar image URL, and isSample; name/message accept strings or English/German objects. All records render, full message text is preserved including line breaks, and long words/names wrap. React renders text safely as text; do not inject submitted HTML. Without an avatar, initials are used; without entries, the section shows an empty state.
+
+The original Say something about us card remains design-only with a null destination, as previously requested. No input form, submission endpoint, data storage, automatic live feed, or moderation workflow has been connected. The future source of approved guest messages still needs to be supplied/connected before actual guest words can automatically appear. This display request does not change attendance submission or the other cards.
+
+Validation: production build passed. Browser checks verified four complete sample cards, 1280px desktop display, 390px mobile display, German at 320px without horizontal overflow or clipped text, and no console errors. Presentation styles are in `src/guest-messages.css`.

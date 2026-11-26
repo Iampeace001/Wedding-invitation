@@ -38,3 +38,9 @@ Run commands in this directory. Preserve the existing Site identity, approved in
 - Four decorative sample photos in `memories.js` are labelled as samples. They reuse existing generated artwork; do not present them as actual guest uploads or couple photos.
 - Cards open an in-site photo viewer with previous/next and keyboard/close controls. The component renders the full supplied list, wrapping more records to new rows.
 - No upload service, data feed or storage has been connected. Await the user's sharing/submission destinations and approved photos. Existing attendance design-only and null guest-card-link constraints still apply.
+
+## Guest messages
+
+- `GuestMessages.jsx` after the memory gallery displays Say something about us entries in alternating ivory/soft-green tilted message cards, matching the latest reference within the existing palette.
+- `guest-messages.js` contains four explicitly labelled sample wishes. Do not call these real guest submissions. Future messages can be supplied via the messages prop; display full text safely, with initials when no avatar is available.
+- The user has not supplied the submission destination/data feed. Do not add a backend or fake automatic updates. The original Say something about us card is still design-only/null, and the attendance form remains a disabled preview.

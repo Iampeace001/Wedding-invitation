@@ -12,6 +12,7 @@ import InvitationCover from './InvitationCover.jsx';
 import GuestCards from './GuestCards.jsx';
 import AttendanceForm from './AttendanceForm.jsx';
 import MemoriesGallery from './MemoriesGallery.jsx';
+import GuestMessages from './GuestMessages.jsx';
 import './nikkah.css';
 import './cover.css';
 
@@ -107,6 +108,7 @@ function App(){
       </div></section>
       <GuestCards lang={lang}/>
       <MemoriesGallery lang={lang}/>
+      <GuestMessages lang={lang}/>
     </main>
     <footer><span>S & A · NIKKAH 2027</span><span>{fullCoupleName}</span></footer>
     {attendanceOpen&&<AttendanceForm lang={lang} onClose={()=>setAttendanceOpen(false)}/>}

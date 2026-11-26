@@ -59,3 +59,9 @@ The favicon is `public/favicon.svg`, an ivory SA monogram with gold details on d
 A tilted, overlapping photo collage appears below the four closing cards. The four decorative sample photos are configured in `src/memories.js` and are explicitly labelled as samples. `src/MemoriesGallery.jsx` renders all supplied records and opens photos in an in-site viewer with previous/next controls. Pass a real `memories` array when the approved guest-photo source is available; record fields are documented in the data file. An empty array shows the empty state. The layout uses four columns on desktop and two on mobile.
 
 This is the display preview only. Guest uploads and data storage are not connected. Replace samples with approved real photos when the submission/data workflow is supplied; retain meaningful alt text and stable IDs. Generated artwork provenance is in `GUEST_CARD_ARTWORK.md`.
+
+## Guest words
+
+The **What you say about us** section displays messages in alternating, gently tilted testimonial-style cards. Preview data is in `src/guest-messages.js`, rendering in `src/GuestMessages.jsx` with `guest-messages.css`. The four wishes are clearly labelled samples. Future records can be passed through the messages prop, using stable id, name, message, optional avatar URL, and isSample. Names/messages accept plain strings or English/German objects. Message text is not truncated or rendered as HTML; missing photos use initials.
+
+The Say something about us submission destination/data feed is still pending. No submitted guest messages are stored or automatically loaded yet; the original closing card remains design-only.

@@ -7,8 +7,10 @@ import Boat from './Boat.jsx';
 import { EVENT_TIMESTAMP, countdownParts } from './event.js';
 import { invitation, coupleName, fullCoupleName, venueMapUrl, calendarContent } from './invitation.js';
 import { copy } from './copy.js';
-import { Mosque, Lanterns } from './NikkahArt.jsx';
+import { Mosque } from './NikkahArt.jsx';
+import InvitationCover from './InvitationCover.jsx';
 import './nikkah.css';
+import './cover.css';
 
 gsap.registerPlugin(ScrollTrigger);
 function Ornament({className=''}) { return <svg className={className} viewBox="0 0 240 40" fill="none" aria-hidden="true"><path d="M4 21h70c24 0 30-16 46-16s22 16 46 16h70M68 21c30 0 34 14 52 14s22-14 52-14M99 21l21-12 21 12-21 10z" stroke="currentColor" strokeWidth=".7"/><circle cx="120" cy="21" r="3" fill="currentColor"/></svg> }
@@ -56,27 +58,7 @@ function App(){
       <div className="languages" aria-label="Language">{['en','de'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div>
     </header>
     <main id="home" inert={!opened?true:undefined}>
-      <section className="hero" id="invitation">
-        <div className="hero-art"/><div className="hero-wash"/><FloralFrame className="hero-florals"/><Lanterns/>
-        <div className="hero-content">
-          <p className="bismillah" lang="ar" dir="rtl">{invitation.bismillah}</p>
-          <p className="invitation-copy">{t.request}</p>
-          <p className="eyebrow">{t.getting}</p>
-          <h1 id="invitation-title" tabIndex="-1" aria-label={fullCoupleName}>
-            <span className="couple-name"><span>{invitation.bride.firstName}</span><small>{invitation.bride.lastName}</small></span>
-            <span className="couple-and">&</span>
-            <span className="couple-name"><span>{invitation.groom.firstName}</span><small>{invitation.groom.lastName}</small></span>
-          </h1>
-          <Ornament className="ornament"/>
-          <div className="date-lockup"><span>{t.month}</span><strong>09</strong><span>2027</span></div>
-          <p className="weekday">{t.weekday}</p>
-          <p className="venue-intro">{invitation.ceremony.name}</p><p className="city">EDE · NIGERIA</p>
-          <p className="time-label">{t.at}</p>
-          <button className="text-button calendar" onClick={calendar}>{saved?t.saved:t.calendar}<span className="small-cross">✧</span></button>
-        </div>
-        <a href="#countdown" className="scroll-link">{t.scroll}<span className="scroll-line"/></a>
-        <span className="side-note left">SHUKRAT & AHMAD</span><span className="side-note right">EDE · 09.01.2027</span>
-      </section>
+      <InvitationCover t={t} lang={lang} onCalendar={calendar} saved={saved}/>
       <section className="countdown section-pad" id="countdown" aria-labelledby="countdown-heading">
         <div className="reveal">
           <p className="eyebrow">{distance>0?t.until:t.past}</p><h2 id="countdown-heading">{distance>0?t.countdown:t.married}</h2><Ornament className="ornament"/>

@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The source video supplies the sample names and July 23, 2026 event date. Since that date is past, the countdown correctly displays a celebratory message. Change the event timestamp, displayed date strings, and ICS content in `src/main.jsx` together when personalizing. The location link opens Google Maps. No RSVP data is collected.
+The source video supplies the sample names and venue. The user changed the wedding date to December 27, 2026, in Nigeria time (WAT / Africa/Lagos); the existing 6 PM time was retained. The countdown target and its calculations are in `src/event.js`. The invitation wording and ICS calendar download use the matching date (17:00 UTC). Change displayed dates and ICS content in `src/main.jsx` together with the event configuration when personalizing. The location link opens Google Maps. No RSVP data is collected.
 
 The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
 

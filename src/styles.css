@@ -58,3 +58,22 @@
 @keyframes water-flow{from{transform:translateX(0)}to{transform:translateX(-80px)}}
 @keyframes boat-wake{0%{transform:translateX(12px) scaleX(.6);opacity:0}35%{opacity:.55}100%{transform:translateX(-16px) scaleX(1.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.boat-drift,.boat-hull,.sailing-water,.boat-wake{animation:none!important;will-change:auto}.boat-wake{opacity:.3}}
+
+/* A small suite of arched stationery panels for the wedding countdown. */
+.countdown{padding-top:95px;padding-bottom:95px;background:radial-gradient(ellipse at 50% 25%,#fffaf5 0%,#f3e9e3 75%)}
+.countdown h2{max-width:850px;margin:20px auto 12px}
+.countdown .ornament{width:210px;margin:20px auto 34px}
+.wedding-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:670px;margin:0 auto 34px}
+.clock-unit{position:relative;min-width:0}
+.clock-unit:not(:last-child):after{content:'·';position:absolute;right:-19px;top:63px;color:#ad8f69;font-family:var(--serif);font-size:32px;line-height:1}
+.clock-face{height:175px;position:relative;border:1px solid #ad8f695c;border-radius:90px 90px 8px 8px;background:linear-gradient(160deg,#fffcf7b3,#f8eee799);box-shadow:0 8px 25px #8c6d4d06;display:flex;justify-content:center;align-items:center;padding-top:16px}
+.clock-face:before{content:'';position:absolute;inset:7px;border:1px solid #b69c7229;border-radius:80px 80px 4px 4px;pointer-events:none}
+.clock-face:after{content:'';position:absolute;bottom:30px;left:35%;width:30%;height:1px;background:linear-gradient(90deg,transparent,#b49a73,transparent)}
+.clock-flourish{position:absolute;top:17px;left:50%;transform:translateX(-50%);font-size:17px;color:#ac9067;line-height:1}
+.clock-face strong{font-family:var(--serif);font-size:clamp(45px,5.8vw,76px);font-weight:400;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-2px;line-height:1;animation:clock-tick .35s ease-out}
+.clock-label{display:block;margin-top:18px;font-size:12px;letter-spacing:2.3px;text-transform:uppercase;font-weight:400;color:#796650}
+.clock-date{display:flex;gap:16px;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;letter-spacing:2px}.clock-date-mark{font-size:17px;color:#ac9067}
+.clock-timezone{margin-top:13px;font-size:11px;letter-spacing:1.5px;line-height:1.8;color:#7a6e61}.clock-timezone>span{display:inline-block;font-size:10px;letter-spacing:1px;margin-left:6px}
+@keyframes clock-tick{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.countdown{padding:75px 22px}.countdown h2{font-size:39px;max-width:330px}.countdown .ornament{width:170px;margin-bottom:28px}.wedding-clock{gap:12px;max-width:410px;margin-bottom:30px}.clock-face{height:118px;border-radius:50px 50px 5px 5px;padding-top:11px}.clock-face:before{inset:5px;border-radius:45px 45px 3px 3px}.clock-face:after{bottom:19px}.clock-face strong{font-size:44px;letter-spacing:-1.5px}.clock-flourish{top:13px;font-size:13px}.clock-label{font-size:10px;letter-spacing:1px;margin-top:13px}.clock-unit:not(:last-child):after{right:-9px;top:44px;font-size:23px}.clock-date{font-size:17px;gap:12px;letter-spacing:1.5px}.clock-timezone{font-size:10px;letter-spacing:1px}.clock-timezone>span{display:block;margin-left:0}}
+@media(max-width:360px){.countdown{padding-left:16px;padding-right:16px}.wedding-clock{gap:10px}.clock-face{height:106px}.clock-face strong{font-size:38px}.clock-label{font-size:9px;letter-spacing:.7px}.clock-unit:not(:last-child):after{right:-8px;top:40px}}

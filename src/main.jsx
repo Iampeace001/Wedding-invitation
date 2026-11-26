@@ -11,6 +11,7 @@ import { Mosque } from './NikkahArt.jsx';
 import InvitationCover from './InvitationCover.jsx';
 import GuestCards from './GuestCards.jsx';
 import AttendanceForm from './AttendanceForm.jsx';
+import MemoriesGallery from './MemoriesGallery.jsx';
 import './nikkah.css';
 import './cover.css';
 
@@ -105,6 +106,7 @@ function App(){
         <button className="text-button" onClick={()=>setAttendanceOpen(true)} aria-haspopup="dialog">{t.acknowledge}<span aria-hidden="true">✧</span></button>
       </div></section>
       <GuestCards lang={lang}/>
+      <MemoriesGallery lang={lang}/>
     </main>
     <footer><span>S & A · NIKKAH 2027</span><span>{fullCoupleName}</span></footer>
     {attendanceOpen&&<AttendanceForm lang={lang} onClose={()=>setAttendanceOpen(false)}/>}

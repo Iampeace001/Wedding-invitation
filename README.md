@@ -53,3 +53,9 @@ Generated with the built-in imagegen tool. Final prompt:
 The closing **Acknowledge this** button opens a form inside the website. Guests can enter a name and choose Coming, Not sure, or Not coming. As requested, this is a design preview: submission is disabled, responses are neither saved nor sent, and no external app opens. The user will provide an endpoint later. Implement the real request and pending/success/error handling in `src/AttendanceForm.jsx` before enabling submission. Drafts reset when the form closes. The floating replay icon still restarts the invitation.
 
 The favicon is `public/favicon.svg`, an ivory SA monogram with gold details on deep green, declared in `index.html`.
+
+## Memory gallery
+
+A tilted, overlapping photo collage appears below the four closing cards. The four decorative sample photos are configured in `src/memories.js` and are explicitly labelled as samples. `src/MemoriesGallery.jsx` renders all supplied records and opens photos in an in-site viewer with previous/next controls. Pass a real `memories` array when the approved guest-photo source is available; record fields are documented in the data file. An empty array shows the empty state. The layout uses four columns on desktop and two on mobile.
+
+This is the display preview only. Guest uploads and data storage are not connected. Replace samples with approved real photos when the submission/data workflow is supplied; retain meaningful alt text and stable IDs. Generated artwork provenance is in `GUEST_CARD_ARTWORK.md`.

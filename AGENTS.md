@@ -31,3 +31,10 @@ Run commands in this directory. Preserve the existing Site identity, approved in
 - The user explicitly requested **form design only for now** and will supply a submission endpoint later. Submit stays disabled with a clear preview notice; do not fake receipt, send responses, or store guest data.
 - This request only changes the closing text button; the four guest cards remain design-only with null destinations.
 - `public/favicon.svg` supplies the ivory/green/gold SA browser icon.
+
+## Memory gallery
+
+- `MemoriesGallery.jsx` after the closing cards shows a layered, tilted photo collage inspired by the user's reference. Preserve the ivory/green/gold design and responsive two-column mobile layout.
+- Four decorative sample photos in `memories.js` are labelled as samples. They reuse existing generated artwork; do not present them as actual guest uploads or couple photos.
+- Cards open an in-site photo viewer with previous/next and keyboard/close controls. The component renders the full supplied list, wrapping more records to new rows.
+- No upload service, data feed or storage has been connected. Await the user's sharing/submission destinations and approved photos. Existing attendance design-only and null guest-card-link constraints still apply.

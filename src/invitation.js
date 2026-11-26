@@ -2,7 +2,6 @@
 export const invitation = {
   bride: { firstName: 'Shukrat', lastName: 'Abisola' },
   groom: { firstName: 'Ahmad', lastName: 'Ayoola' },
-  families: ['Mr. Y. K. Ademola', 'Mr. M. O. Abdulsalam'],
   start: '2027-01-09T11:00:00+01:00',
   timeZone: 'Africa/Lagos',
   ceremony: { name: 'Ahmadiyya Muslim Jama’at Central Mosque', address: 'Ede' },

@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The supplied Nikkah invitation is the source for the real names, family names, venues, RSVP contacts, Arabic text, and closing wording. The event is Saturday, January 9, 2027 at 11:00 AM Nigeria time (WAT / Africa/Lagos), equivalent to 10:00 UTC. Walimah follows immediately at Ede Town Hall, Oja Timi; no separate start time or end time was supplied.
+The supplied Nikkah invitation is the source for the couple's names, venues, RSVP contacts, Arabic text, and closing wording. The family introduction and parent names were subsequently removed at the user's request. The event is Saturday, January 9, 2027 at 11:00 AM Nigeria time (WAT / Africa/Lagos), equivalent to 10:00 UTC. Walimah follows immediately at Ede Town Hall, Oja Timi; no separate start time or end time was supplied.
 
 `src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/German interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
 
@@ -27,6 +27,8 @@ The bottom-right circular replay icon returns to the envelope so visitors can op
 The floral artwork is an interpretation of the original reference video. The old Bosphorus background is retained as an unused asset; the real invitation uses an ivory garden background with the floral arbour. Typography uses Google Fonts with local browser fallbacks. The opening can be skipped or replayed and respects reduced-motion preferences.
 
 The revised opening uses separate transparent flower-covered gate leaves, a stationary floral arbour behind them, and an ivory satin bow. It pauses on the floral entrance before opening, then moves into the matching floral invitation. See `ARTWORK.md` for the three additional generated assets and their exact prompts.
+
+The first invitation page uses ivory rose corners and a curved deep-green panel inspired by the user's later stationery reference. Its live text, calendar button, telephone links, and venue link are in `src/InvitationCover.jsx`; styles are in `src/cover.css`. See `COVER_ARTWORK.md` for the corner asset and its generation prompt.
 
 ## Artwork provenance
 

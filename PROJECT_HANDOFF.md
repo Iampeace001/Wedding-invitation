@@ -71,3 +71,7 @@ The feature was committed as `9791bcb` before the handoff updates. Remaining fea
 - Local Vite dependency optimization previously hit sandbox filesystem restrictions. Production build plus `npm run preview` worked; an earlier user ENOENT error was simply running npm from the workspace root instead of `invitation/`.
 
 Suggested next-session prompt: “Read AGENTS.md and PROJECT_HANDOFF.md, inspect Git status, then continue the Shukrat & Ahmad Nikkah website. Commit each completed change before starting another.”
+
+## Favicon
+
+The browser tab uses public/favicon.svg: an ivory SA monogram on deep green with an antique-gold border, linked from index.html.

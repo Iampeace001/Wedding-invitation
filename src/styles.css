@@ -43,3 +43,18 @@
 @media(max-width:360px){.hero-content{padding-left:43px;padding-right:43px}.hero h1{font-size:50px}.hero-content>.eyebrow{font-size:9px;letter-spacing:1.8px}.envelope-copy h2{font-size:43px}}
 .gate-caption{top:23%}.gate-caption>.eyebrow{margin-bottom:10px}.gate-caption>span{font-size:clamp(38px,4vw,52px);line-height:1.12}.gate-caption>span.caption-and{font-size:21px;margin:2px 0}
 @media(max-width:760px){.gate-caption{top:22%}.gate-caption>span{font-size:40px}.hero-content{padding-left:55px;padding-right:55px}}
+
+/* The hull sails independently of the flowing water and trailing wake. */
+.boat-scene{overflow:hidden}
+.boat-drift{animation:boat-sail 12s ease-in-out infinite;will-change:transform}
+.boat-hull{transform-box:fill-box;transform-origin:50% 85%;animation:boat-bob 3.6s ease-in-out infinite;will-change:transform}
+.sailing-water{animation:water-flow 3.2s linear infinite;will-change:transform}
+.sailing-water-back{opacity:.62;animation-duration:4.4s}
+.sailing-water-front{opacity:.85;animation-delay:-1.6s}
+.sailing-water-ripples{opacity:.3;animation-duration:5.2s}
+.boat-wake{transform-box:fill-box;transform-origin:right center;animation:boat-wake 2.4s ease-out infinite;opacity:.4}
+@keyframes boat-sail{0%,100%{transform:translateX(-11px)}50%{transform:translateX(12px)}}
+@keyframes boat-bob{0%,100%{transform:translateY(0) rotate(-.65deg)}50%{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes water-flow{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes boat-wake{0%{transform:translateX(12px) scaleX(.6);opacity:0}35%{opacity:.55}100%{transform:translateX(-16px) scaleX(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.boat-drift,.boat-hull,.sailing-water,.boat-wake{animation:none!important;will-change:auto}.boat-wake{opacity:.3}}

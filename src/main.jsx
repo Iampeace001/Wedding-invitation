@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles.css';
+import Boat from './Boat.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 const copy = {
@@ -14,7 +15,6 @@ function Ornament({className=''}) { return <svg className={className} viewBox="0
 function Monogram({className=''}) { return <span className={`monogram ${className}`} aria-label="Diana and Richard"><span>D</span><span>R</span></span> }
 function Gate({side}) { return <div className={`gate gate-${side}`} aria-hidden="true"><img src="/art/floral-gates.webp" alt="" draggable="false" /></div> }
 function FloralFrame({className=''}) { return <img className={`floral-frame ${className}`} src="/art/floral-arbour.webp" alt="" aria-hidden="true" draggable="false"/> }
-function Boat() {return <svg viewBox="0 0 420 180" className="boat" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.4"><path d="M26 120h364l-50 35H75zM73 119l25-40h218l41 40M122 79V55h156v24M145 55V34h77v21M174 34V18M34 160q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0M72 169q25-8 50 0t50 0 50 0 50 0 50 0"/><path d="M100 106h229M130 68h140M135 88v18m20-18v18m20-18v18m20-18v18m20-18v18m20-18v18m20-18v18m20-18v18m20-18v18M110 132h203"/>{[115,145,175,205,235,265,295].map(x=><circle key={x} cx={x} cy="141" r="3"/>)}</g></svg>}
 function Building() {return <svg viewBox="0 0 500 220" className="building" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.2"><path d="M35 192h430M55 185V66h390v119M45 66h410L425 49H75zM220 49V26h60v23M228 26l22-17 22 17M250 9V0M53 91h394M53 151h394M50 175h400M205 185v-48q45-36 90 0v48M223 185v-45q27-20 54 0v45"/>{Array.from({length:12},(_,i)=>65+i*32).map(x=><g key={x}><path d={`M${x} 99v40h17V99zM${x} 70v14h17V70z`}/>{(x<190||x>300)&&<path d={`M${x} 159v23h17v-23z`}/>}</g>)}</g></svg>}
 function App(){
   const [lang,setLang]=useState('en'); const t=copy[lang];

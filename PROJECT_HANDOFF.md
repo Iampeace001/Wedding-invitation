@@ -103,3 +103,15 @@ The user requested that words submitted through **Say something about us** appea
 The original Say something about us card remains design-only with a null destination, as previously requested. No input form, submission endpoint, data storage, automatic live feed, or moderation workflow has been connected. The future source of approved guest messages still needs to be supplied/connected before actual guest words can automatically appear. This display request does not change attendance submission or the other cards.
 
 Validation: production build passed. Browser checks verified four complete sample cards, 1280px desktop display, 390px mobile display, German at 320px without horizontal overflow or clipped text, and no console errors. Presentation styles are in `src/guest-messages.css`.
+
+## Prayer wall — latest display section
+
+The user requested **Leave a prayer for us** in a layered-card format based on their job-card collage reference, placed between Explore and What you say about us. The new `PrayerWall.jsx` is after the existing memory gallery and immediately before `GuestMessages` in main.jsx. The four original cards (including Explore) remain above both sections. Current lower-page order: GuestCards, MemoriesGallery, PrayerWall, GuestMessages, footer.
+
+The prayer wall uses six angled ivory cards with rounded corners, gold outlines, soft green/gold footer bands, prayer titles/text and small theme/Ameen pills. Desktop forms three overlapping columns, tablet two columns, and phones a single angled stack for readable text. Every record is rendered; longer lists wrap to more rows. `src/prayers.js` contains six explicitly labelled sample duas, written as example wishes, not quotations from scripture or real guest submissions. No company names, job data or purple palette were copied from the reference.
+
+Future approved records can be passed through PrayerWall's prayers prop. Fields: stable id, message, optional name/title/theme/isSample. Text fields accept plain strings or English/German objects. The full prayer text is preserved and rendered safely as text, with an empty state for an empty list. Source styles: `src/prayer-wall.css`.
+
+No submission link, input form, storage, automatic guest feed or backend was added. The original Leave a prayer for us card still has a null destination under the user's earlier design-only instruction; its eventual link/data source remains pending. Attendance and the other guest-card submission constraints remain unchanged.
+
+Validation: production build passed. Browser checks confirmed six cards, correct section ordering, no horizontal overflow or clipped prayer text at desktop 1280px, tablet 820px, mobile 390px and German at 320px. No browser console errors.

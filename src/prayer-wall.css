@@ -1,0 +1,38 @@
+.prayer-section { position: relative; isolation: isolate; padding-top: 90px; padding-bottom: 85px; background: radial-gradient(ellipse at 50% 55%, #dce2cc99, #f2ecdc55 55%, var(--paper) 80%); }
+.prayer-heading { max-width: 630px; text-align: center; margin: 0 auto; }
+.prayer-heading h2 { font-family: var(--serif); font-size: clamp(38px, 4.4vw, 58px); line-height: 1.1; font-weight: 400; margin: 18px 0; }
+.prayer-heading > p:last-of-type { font-family: var(--serif); font-size: 23px; line-height: 1.5; color: var(--muted); }
+.prayer-heading-ornament { display: block; margin: 20px auto 0; color: var(--gold); font-size: 26px; }
+.prayer-collage { max-width: 1020px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px 0; list-style: none; padding: 50px 25px 45px; margin: 0 auto; }
+.prayer-slot { position: relative; min-width: 0; z-index: 1; --prayer-tilt: -6deg; --prayer-lift: 8px; --prayer-band: #e6e8d3; }
+.prayer-slot:nth-child(6n + 2) { --prayer-tilt: 10deg; --prayer-lift: -15px; --prayer-band: #e4d6b5; z-index: 3; }
+.prayer-slot:nth-child(6n + 3) { --prayer-tilt: 7deg; --prayer-lift: 12px; --prayer-band: #e9dfbd; }
+.prayer-slot:nth-child(6n + 4) { --prayer-tilt: -9deg; --prayer-lift: -12px; --prayer-band: #d6e0cc; z-index: 2; }
+.prayer-slot:nth-child(6n + 5) { --prayer-tilt: 5deg; --prayer-lift: 12px; --prayer-band: #eadcba; z-index: 3; }
+.prayer-slot:nth-child(6n + 6) { --prayer-tilt: -10deg; --prayer-lift: -5px; --prayer-band: #dce4d2; z-index: 2; }
+.prayer-note { width: calc(100% + 18px); margin-left: -9px; background: #fffdf7; border: 1px solid #b69a5960; border-radius: 18px; box-shadow: 0 12px 24px #243b231c; transform: translateY(var(--prayer-lift)) rotate(var(--prayer-tilt)); overflow: hidden; }
+.prayer-note-body { padding: 22px 23px 18px; }
+.prayer-note-kicker { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.prayer-note-kicker > span { font-size: 22px; color: #977121; }
+.prayer-note h3 { font-family: var(--serif); font-size: 26px; line-height: 1.15; font-weight: 600; margin: 13px 0 10px; overflow-wrap: anywhere; }
+.prayer-note blockquote { margin: 0; font-size: 16px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
+.prayer-note-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+.prayer-note-tags span { border-radius: 20px; padding: 4px 9px; border: 1px solid #ad852d44; color: #635629; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.prayer-note-footer { padding: 12px 20px; background: var(--prayer-band); color: #4f5b3e; font-size: 13px; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+.prayer-preview, .prayer-empty { margin: 23px auto 0; max-width: 550px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.prayer-empty { font-family: var(--serif); font-size: 23px; padding: 40px 0; }
+@media (max-width: 1000px) and (min-width: 601px) {
+  .prayer-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 730px; gap: 30px 8px; }
+  .prayer-slot:nth-child(n) { --prayer-tilt: -4deg; --prayer-lift: 10px; }
+  .prayer-slot:nth-child(even) { --prayer-tilt: 5deg; --prayer-lift: -5px; }
+}
+@media (max-width: 600px) {
+  .prayer-section { padding: 65px 24px 70px; }
+  .prayer-heading h2 { font-size: 41px; }
+  .prayer-heading > p:last-of-type { font-size: 21px; }
+  .prayer-collage { grid-template-columns: 1fr; max-width: 440px; padding: 35px 8px 20px; gap: 25px; }
+  .prayer-slot:nth-child(n) { --prayer-tilt: -3deg; --prayer-lift: 0px; }
+  .prayer-slot:nth-child(even) { --prayer-tilt: 3deg; }
+  .prayer-note { width: 100%; margin-left: 0; }
+  .prayer-note-body { padding: 22px 21px 19px; }
+}

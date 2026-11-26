@@ -65,3 +65,9 @@ This is the display preview only. Guest uploads and data storage are not connect
 The **What you say about us** section displays messages in alternating, gently tilted testimonial-style cards. Preview data is in `src/guest-messages.js`, rendering in `src/GuestMessages.jsx` with `guest-messages.css`. The four wishes are clearly labelled samples. Future records can be passed through the messages prop, using stable id, name, message, optional avatar URL, and isSample. Names/messages accept plain strings or English/German objects. Message text is not truncated or rendered as HTML; missing photos use initials.
 
 The Say something about us submission destination/data feed is still pending. No submitted guest messages are stored or automatically loaded yet; the original closing card remains design-only.
+
+## Prayer wall
+
+**Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using a layered collage of ivory prayer cards with green/gold footer bands. Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/German). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
+
+Prayer submissions and their data source remain unconnected. The original closing card is still design-only until the user supplies the destination. Detailed design and checks are in PROJECT_HANDOFF.md.

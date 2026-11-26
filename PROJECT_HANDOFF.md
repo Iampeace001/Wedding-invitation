@@ -10,7 +10,7 @@ The user's real invitation replaces the original Diana/Richard/Istanbul sample. 
 - Includes Bismillah, Arabic/English Qur’an 78:8 quote, the gracious-presence closing, and Jazakumullahu khairan.
 - User explicitly selected ivory, green, and gold. Keep the moving boat as decoration; replace the other building with a mosque illustration. Floral gate opening, satin bow, replay, live countdown, and calendar download remain.
 - The existing website URL and Site project identity are retained; its display title is being updated. Do not create another Site or change access without a user request.
-- Commit each stage, as requested by the user. Content and design stages have separate commits.
+- Commit every completed, verified change before starting the next change, as explicitly required by the user. Check status first and leave no completed work uncommitted. The repository's `AGENTS.md` records this rule for future sessions.
 
 Run commands from this `invitation/` directory (`npm run dev`, `npm run build`). Main content: `src/invitation.js`, translations: `src/copy.js`, main app: `src/main.jsx`, theme: `src/nikkah.css`. Countdown and ICS derive from the same event start. Preserve the 11 AM WAT / 10 AM UTC conversion.
 

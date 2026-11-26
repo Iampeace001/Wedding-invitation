@@ -15,6 +15,7 @@
 .nikkah-site .invitation-copy{font-size:21px;margin:17px auto 24px;max-width:460px}
 .nikkah-site .hero h1{display:flex;justify-content:center;align-items:center;gap:22px;font-family:var(--script);font-size:clamp(62px,5.8vw,84px);white-space:normal;margin:20px 0 2px;line-height:1.15}
 .couple-name{display:block}.couple-name>span{display:block}.couple-name small{display:block;font-family:var(--serif);font-size:24px;letter-spacing:3px;line-height:1.4;margin-top:5px;font-weight:400}
+.nikkah-site .hero h1>.couple-name{font-size:1em;margin:0}
 .nikkah-site .hero h1>.couple-and{font-size:38px;margin:0;align-self:center;color:var(--gold)}
 .nikkah-site .date-lockup{margin-top:8px}.nikkah-site .date-lockup>span{border-color:#ad852d70}
 .nikkah-site .venue-intro{font-family:var(--serif);font-size:29px;line-height:1.25;max-width:450px;margin-top:25px}

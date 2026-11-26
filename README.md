@@ -1,4 +1,4 @@
-# Diana & Richard — wedding website
+# Shukrat & Ahmad — Nikkah website
 
 A responsive React + Vite website with a GSAP envelope and gate opening, scrolling event details, English/German translations, an event countdown, an ICS calendar download, location link, and a floating replay control.
 
@@ -16,11 +16,15 @@ npm run build
 npm run preview
 ```
 
-The source video supplies the sample names and venue. The user changed the wedding date to December 27, 2026, in Nigeria time (WAT / Africa/Lagos); the existing 6 PM time was retained. The countdown target and its calculations are in `src/event.js`. The invitation wording and ICS calendar download use the matching date (17:00 UTC). Change displayed dates and ICS content in `src/main.jsx` together with the event configuration when personalizing. The location link opens Google Maps. No RSVP data is collected.
+The supplied Nikkah invitation is the source for the real names, family names, venues, RSVP contacts, Arabic text, and closing wording. The event is Saturday, January 9, 2027 at 11:00 AM Nigeria time (WAT / Africa/Lagos), equivalent to 10:00 UTC. Walimah follows immediately at Ede Town Hall, Oja Timi; no separate start time or end time was supplied.
+
+`src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/German interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
+
+The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque is a decorative illustration, not a drawing of the actual venue. The moving boat remains decorative at the user's request.
 
 The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
 
-The generated background is `public/art/bosphorus-garden.webp`. Typography uses Google Fonts with local browser fallbacks. The artwork is an interpretation of the video, not recovered original artwork. The opening can be skipped or replayed and respects reduced-motion preferences.
+The floral artwork is an interpretation of the original reference video. The old Bosphorus background is retained as an unused asset; the real invitation uses an ivory garden background with the floral arbour. Typography uses Google Fonts with local browser fallbacks. The opening can be skipped or replayed and respects reduced-motion preferences.
 
 The revised opening uses separate transparent flower-covered gate leaves, a stationary floral arbour behind them, and an ivory satin bow. It pauses on the floral entrance before opening, then moves into the matching floral invitation. See `ARTWORK.md` for the three additional generated assets and their exact prompts.
 

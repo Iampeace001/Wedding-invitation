@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+:root{--paper:#f8f3e8;--ink:#173d2c;--muted:#5f6c56;--gold:#ad852d;color:var(--ink);background:var(--paper)}
+.nikkah-site{background:var(--paper);color:var(--ink)}
+.nikkah-site .hero,.nikkah-site .intro{background:#f2ecdc}
+.nikkah-site .hero-art,.nikkah-site .intro-garden{background:radial-gradient(ellipse at 50% 35%,#fffcf3 5%,#f5efdf 62%,#dfe5ce 100%);filter:none}
+.nikkah-site .hero-wash{background:radial-gradient(ellipse at 50% 45%,#fffaf0c4,transparent 75%)}
+.nikkah-site .hero-florals,.nikkah-site .intro-arbour{filter:saturate(.67) sepia(.13)}
+.nikkah-site .hero{min-height:1300px;height:auto}
+.nikkah-site .hero-content{max-width:850px;padding:225px 70px 150px}
+.bismillah{font-family:'Amiri',serif;font-size:43px;line-height:1.8;color:var(--ink);font-weight:400;margin:0 0 20px}
+.family-label{font-family:var(--script);font-size:30px;margin-bottom:10px}
+.family-names{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px 13px;max-width:590px;font-family:var(--serif);font-size:24px;line-height:1.5}
+.family-names .family-and{font-style:italic;color:var(--gold)}
+.nikkah-site .invitation-copy{font-size:21px;margin:17px auto 24px;max-width:460px}
+.nikkah-site .hero h1{display:flex;justify-content:center;align-items:center;gap:22px;font-family:var(--script);font-size:clamp(62px,5.8vw,84px);white-space:normal;margin:20px 0 2px;line-height:1.15}
+.couple-name{display:block}.couple-name>span{display:block}.couple-name small{display:block;font-family:var(--serif);font-size:24px;letter-spacing:3px;line-height:1.4;margin-top:5px;font-weight:400}
+.nikkah-site .hero h1>.couple-and{font-size:38px;margin:0;align-self:center;color:var(--gold)}
+.nikkah-site .date-lockup{margin-top:8px}.nikkah-site .date-lockup>span{border-color:#ad852d70}
+.nikkah-site .venue-intro{font-family:var(--serif);font-size:29px;line-height:1.25;max-width:450px;margin-top:25px}
+.nikkah-site .city{margin-top:12px;font-size:12px;letter-spacing:3px}.nikkah-site .time-label{font-size:12px;letter-spacing:1.6px;line-height:1.8;margin-top:17px}
+.nikkah-site .monogram{color:var(--ink)}.nikkah-site .ornament{color:var(--gold)}
+.nikkah-site .text-button{color:var(--ink);border-color:#ad852d66}.nikkah-site .text-button:hover{color:#977121}
+.nikkah-site .languages button[aria-pressed=true]{background:#244b37}.nikkah-site .wordmark{color:var(--ink)}
+.nikkah-site .intro-paper{background-image:url('/art/floral-arbour.webp'),linear-gradient(125deg,#e8e5d5,#faf5e9 48%,#eee5d2)}
+.nikkah-site .intro-paper:after{background:linear-gradient(0deg,#f5edda88,#fff9e511)}
+.nikkah-site .envelope-flap{background:linear-gradient(155deg,#dddcc9,#fff9ea 65%,#e3d8bd)}
+.nikkah-site .envelope-pocket{background:linear-gradient(145deg,transparent 49.7%,#c8b88d55 50%,transparent 50.3%),linear-gradient(215deg,transparent 49.7%,#c8b88d55 50%,transparent 50.3%),radial-gradient(ellipse at 50% 80%,#fbf5e8,#ece3cb)}
+.nikkah-site .seal{background:radial-gradient(ellipse at 35% 25%,#cfb168,#a7802d 65%,#85621e);box-shadow:inset 0 0 0 5px #b09045,inset 0 0 0 6px #e5d19388,0 5px 10px #614a3126;color:#fff5d6}
+.nikkah-site .envelope-copy{max-width:720px}.nikkah-site .envelope-copy h2{font-size:clamp(50px,5vw,70px)}
+.nikkah-site .envelope-date{line-height:1.8}.nikkah-site .envelope-request{max-width:350px;margin-left:auto;margin-right:auto}
+.nikkah-site .countdown{background:radial-gradient(ellipse at 50% 25%,#fffdf5,#f0eadb 80%)}
+.nikkah-site .clock-face{background:linear-gradient(160deg,#fffdf7c4,#f8f1dd99);border-color:#ad852d66}
+.nikkah-site .clock-face:before{border-color:#ad852d29}.nikkah-site .clock-label,.nikkah-site .clock-timezone{color:#5e664e}
+.nikkah-site .clock-flourish,.nikkah-site .clock-date-mark{color:var(--gold)}
+.nikkah-site .event-card h3{font-size:31px;line-height:1.25;max-width:450px;margin:18px auto 9px}
+.venue-address{font-family:var(--serif);font-size:21px;margin:0 auto 18px!important;color:#6d755e}
+.nikkah-site .event-card .event-time{font-size:12px;margin:23px auto 18px;max-width:370px;line-height:1.8}
+.nikkah-site .illustration{color:#9d802f}.mosque{width:100%;max-width:420px;position:relative;z-index:1}.mosque-scene:before{content:'';position:absolute;width:230px;height:180px;background:#cbd4ba33;border-radius:50%;filter:blur(20px)}
+.lanterns{position:absolute;inset:0;z-index:2;pointer-events:none}.lanterns svg{position:absolute;width:clamp(45px,5vw,75px);height:260px;top:0;transform-origin:top center}.lantern-one{right:7%;animation:lantern-sway 7s ease-in-out infinite alternate}.lantern-two{right:1%;top:70px!important;animation:lantern-sway 8.5s ease-in-out infinite alternate-reverse}
+@keyframes lantern-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.blessing{padding:80px 26px;text-align:center;border-top:1px solid #ad852d33;border-bottom:1px solid #ad852d33;background:#f0eddf}
+.quran-quote{max-width:730px;margin:auto}.quran-quote .arabic{font-family:'Amiri',serif;font-size:clamp(39px,5vw,62px);line-height:1.9;margin-bottom:15px}.quran-quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.45;margin:0 0 17px}.quran-quote cite{font-family:var(--serif);font-size:20px;font-style:normal;color:#6c755d}
+.rsvp-section{text-align:center;max-width:1150px;margin:auto}.rsvp-section h2{margin:18px auto 22px;max-width:650px}.rsvp-section>div>p:not(.eyebrow){font-family:var(--serif);font-size:21px;line-height:1.6}.rsvp-contacts{display:flex;justify-content:center;gap:65px;margin-top:35px}.rsvp-contact{display:flex;flex-direction:column;gap:12px;padding:20px 28px;border-bottom:1px solid #ad852d66}.rsvp-contact span{font-family:var(--script);font-size:35px}.rsvp-contact strong{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:1px}.rsvp-contact:hover{background:#eee8d7aa}
+.nikkah-site .closing{background:linear-gradient(#f8f3e8f0,#f8f3e8eb),url('/art/floral-arbour.webp') center 80%/cover}.closing-invitation{font-family:var(--serif);font-style:italic;font-size:26px!important;line-height:1.5;max-width:680px;margin:20px auto!important}.thanks{font-family:var(--script)!important;font-size:36px!important;margin-top:30px!important;color:var(--ink)}
+.nikkah-site footer{color:#5e664e;letter-spacing:1px}.nikkah-site .replay-button{background:#fffaf0de;color:var(--ink);border-color:#ad852d55}
+@media(max-width:760px){.nikkah-site .hero{min-height:1450px}.nikkah-site .hero-content{padding:180px 49px 145px}.bismillah{font-size:29px;line-height:1.9;margin-bottom:22px;white-space:nowrap}.family-label{font-size:27px}.family-names{flex-direction:column;gap:1px;font-size:21px;line-height:1.4}.family-names .family-and{font-size:19px;line-height:1.2}.nikkah-site .invitation-copy{font-size:19px;line-height:1.5;margin:17px auto 22px}.nikkah-site .hero h1{flex-direction:column;gap:9px;font-size:62px;margin-top:21px}.couple-name small{font-size:21px;letter-spacing:2px;margin-top:0}.nikkah-site .hero h1>.couple-and{font-size:30px;line-height:1}.nikkah-site .hero .ornament{margin-top:15px;margin-bottom:15px}.nikkah-site .venue-intro{font-size:24px;line-height:1.25;margin-top:22px}.nikkah-site .city{font-size:11px;letter-spacing:2px}.nikkah-site .time-label{font-size:11px}.lanterns svg{width:38px;height:190px}.lantern-one{right:10%}.lantern-two{right:0;top:50px!important}.nikkah-site .envelope-copy h2{font-size:48px;line-height:1.3}.nikkah-site .envelope-date{font-size:10px;letter-spacing:1.6px}.nikkah-site .envelope-request{font-size:21px}.nikkah-site .event-card h3{font-size:29px}.rsvp-contacts{flex-direction:column;gap:15px;max-width:300px;margin:28px auto 0}.rsvp-contact{padding:18px}.rsvp-section h2{font-size:38px}.closing-invitation{font-size:23px!important}.nikkah-site .closing h2{font-size:53px}.blessing{padding:65px 25px}.quran-quote .arabic{font-size:43px}.quran-quote blockquote{font-size:28px}}
+@media(max-width:360px){.nikkah-site .hero-content{padding-left:42px;padding-right:42px}.nikkah-site .hero h1{font-size:57px}.bismillah{font-size:26px}.family-names{font-size:19px}.nikkah-site .envelope-copy h2{font-size:43px}}

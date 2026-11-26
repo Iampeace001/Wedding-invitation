@@ -20,7 +20,8 @@ export const invitation = {
 export const coupleName = `${invitation.bride.firstName} & ${invitation.groom.firstName}`;
 export const fullCoupleName = `${invitation.bride.firstName} ${invitation.bride.lastName} & ${invitation.groom.firstName} ${invitation.groom.lastName}`;
 export function venueMapUrl(venue) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venue.address}, Ede, Nigeria`)}`;
+  const city = venue.address === 'Ede' ? '' : ', Ede';
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venue.address}${city}, Nigeria`)}`;
 }
 
 export function calendarContent() {

@@ -5,12 +5,12 @@ import './prayer-wall.css';
 const wording = {
   en: { eyebrow: 'HELD IN YOUR DUAS', title: 'Leave a prayer for us',
     intro: 'Your duas are a beautiful gift to carry into our life together.',
-    prayer: 'A prayer for us', sample: 'Sample prayer', from: 'From', ameen: 'Ameen',
+    prayer: 'A prayer for us', sample: 'Sample prayer', from: 'From', ameen: 'Ameen', swipe: 'Swipe to read more prayers', browse: 'Guest prayers — scroll horizontally on mobile',
     preview: 'Sample prayers for this preview. Guest prayers will appear here once submissions are connected.',
     empty: 'A little space, waiting for your duas.' },
   de: { eyebrow: 'IN EUREN DUAS GEBORGEN', title: 'Ein Gebet für uns',
     intro: 'Eure Duas sind ein kostbares Geschenk für unser gemeinsames Leben.',
-    prayer: 'Ein Gebet für uns', sample: 'Beispielgebet', from: 'Von', ameen: 'Amin',
+    prayer: 'Ein Gebet für uns', sample: 'Beispielgebet', from: 'Von', ameen: 'Amin', swipe: 'Wischen, um weitere Gebete zu lesen', browse: 'Gebete — auf dem Handy seitlich scrollen',
     preview: 'Beispielgebete für diese Vorschau. Eure Gebete erscheinen hier, sobald die Übermittlung verbunden ist.',
     empty: 'Ein kleiner Platz, der auf eure Duas wartet.' },
 };
@@ -25,7 +25,7 @@ export default function PrayerWall({ lang, prayers = samplePrayers }) {
       <p>{t.intro}</p>
       <span className="prayer-heading-ornament" aria-hidden="true">✧</span>
     </div>
-    {prayers.length ? <ul className="prayer-collage">
+    {prayers.length ? <ul className="prayer-collage" tabIndex={0} aria-label={t.browse}>
       {prayers.map(prayer => <li key={prayer.id} className="prayer-slot reveal">
         <article className="prayer-note">
           <div className="prayer-note-body">
@@ -43,6 +43,7 @@ export default function PrayerWall({ lang, prayers = samplePrayers }) {
         </article>
       </li>)}
     </ul> : <p className="prayer-empty">{t.empty}</p>}
+    {prayers.length > 1 && <p className="prayer-swipe-hint">{t.swipe}<span aria-hidden="true"> · · ·</span></p>}
     {prayers.some(prayer => prayer.isSample) && <p className="prayer-preview">{t.preview}</p>}
   </section>;
 }

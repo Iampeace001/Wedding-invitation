@@ -21,6 +21,8 @@
 .prayer-note-footer { padding: 12px 20px; background: var(--prayer-band); color: #4f5b3e; font-size: 13px; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
 .prayer-preview, .prayer-empty { margin: 23px auto 0; max-width: 550px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .prayer-empty { font-family: var(--serif); font-size: 23px; padding: 40px 0; }
+.prayer-swipe-hint { display: none; }
+.prayer-collage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 1000px) and (min-width: 601px) {
   .prayer-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 730px; gap: 30px 8px; }
   .prayer-slot:nth-child(n) { --prayer-tilt: -4deg; --prayer-lift: 10px; }
@@ -30,9 +32,11 @@
   .prayer-section { padding: 65px 24px 70px; }
   .prayer-heading h2 { font-size: 41px; }
   .prayer-heading > p:last-of-type { font-size: 21px; }
-  .prayer-collage { grid-template-columns: 1fr; max-width: 440px; padding: 35px 8px 20px; gap: 25px; }
-  .prayer-slot:nth-child(n) { --prayer-tilt: -3deg; --prayer-lift: 0px; }
-  .prayer-slot:nth-child(even) { --prayer-tilt: 3deg; }
+  .prayer-collage { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80vw, 330px); width: calc(100% + 48px); max-width: none; margin-left: -24px; padding: 35px 30px 30px; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 30px; scrollbar-width: thin; scrollbar-color: var(--gold) #e6e8d3; }
+  .prayer-slot:nth-child(n) { --prayer-tilt: -2deg; --prayer-lift: 0px; scroll-snap-align: start; }
+  .prayer-slot:nth-child(even) { --prayer-tilt: 2deg; }
   .prayer-note { width: 100%; margin-left: 0; }
   .prayer-note-body { padding: 22px 21px 19px; }
+  .prayer-swipe-hint { display: block; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 15px; }
+  .prayer-swipe-hint span { color: var(--gold); letter-spacing: 3px; }
 }

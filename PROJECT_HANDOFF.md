@@ -115,3 +115,7 @@ Future approved records can be passed through PrayerWall's prayers prop. Fields:
 No submission link, input form, storage, automatic guest feed or backend was added. The original Leave a prayer for us card still has a null destination under the user's earlier design-only instruction; its eventual link/data source remains pending. Attendance and the other guest-card submission constraints remain unchanged.
 
 Validation: production build passed. Browser checks confirmed six cards, correct section ordering, no horizontal overflow or clipped prayer text at desktop 1280px, tablet 820px, mobile 390px and German at 320px. No browser console errors.
+
+## Mobile prayer layout update
+
+At the user's request, prayers at widths up to 600px now use a single horizontal swipe track instead of a vertical stack. All records remain in one row with scroll snapping, a visible scrollbar, a swipe hint, and keyboard-focusable list. No automatic scrolling. Desktop/tablet collage remains unchanged. Production build passed; browser at 390px confirmed all six cards share one row, the track scrolls horizontally, and the page itself has no horizontal overflow. This supersedes the earlier single-column phone layout description.

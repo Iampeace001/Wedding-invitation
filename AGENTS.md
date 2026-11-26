@@ -23,3 +23,11 @@ Read these documents and inspect current Git status at the start of every new se
 - Do not make empty commits when there is nothing to commit.
 
 Run commands in this directory. Preserve the existing Site identity, approved invitation details, floral opening, and ivory/green/gold design.
+
+## Attendance form and favicon
+
+- The closing text replay button is now **Acknowledge this**, opening `AttendanceForm.jsx` inside the website. Keep the separate floating replay icon.
+- Fields: full name, and one of Coming / Not sure / Not coming. English/German supported.
+- The user explicitly requested **form design only for now** and will supply a submission endpoint later. Submit stays disabled with a clear preview notice; do not fake receipt, send responses, or store guest data.
+- This request only changes the closing text button; the four guest cards remain design-only with null destinations.
+- `public/favicon.svg` supplies the ivory/green/gold SA browser icon.

@@ -47,3 +47,9 @@ Commit every completed and verified change before starting the next one, as requ
 Generated with the built-in imagegen tool. Final prompt:
 
 > Use case: illustration-story. Asset type: full-bleed background illustration for a luxury wedding invitation website. Create portrait 1024x1536 intricate fine-art watercolor and engraved stationery illustration: symmetrical tall pale stone garden columns on far edges, dense ivory white roses and hydrangeas cascading across top corners, delicate foliage, elegant balustrades and broad steps at bottom leading to Istanbul Bosphorus waterfront with a small white yacht distant at bottom center. Soft pale blush pink and ivory sky occupies the ENTIRE large central 60% area, uncluttered for live HTML typography. Muted sage cypress trees on sides, delicate taupe architectural linework, romantic antique French wedding stationery, tactile paper, gentle watercolor washes, high detail flowers. Elegant restrained low contrast artwork with darker details at edges. No text, no lettering, no logos, no monogram, no gate blocking central space, no people, no borders. Artwork only, not a phone or website mockup.
+
+## Attendance acknowledgement
+
+The closing **Acknowledge this** button opens a form inside the website. Guests can enter a name and choose Coming, Not sure, or Not coming. As requested, this is a design preview: submission is disabled, responses are neither saved nor sent, and no external app opens. The user will provide an endpoint later. Implement the real request and pending/success/error handling in `src/AttendanceForm.jsx` before enabling submission. Drafts reset when the form closes. The floating replay icon still restarts the invitation.
+
+The favicon is `public/favicon.svg`, an ivory SA monogram with gold details on deep green, declared in `index.html`.

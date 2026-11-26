@@ -75,3 +75,11 @@ Suggested next-session prompt: “Read AGENTS.md and PROJECT_HANDOFF.md, inspect
 ## Favicon
 
 The browser tab uses public/favicon.svg: an ivory SA monogram on deep green with an antique-gold border, linked from index.html.
+
+## Attendance acknowledgement — current request
+
+The text button in the closing invitation section is now **Acknowledge this**, opening an in-page native dialog (`src/AttendanceForm.jsx`, `src/attendance-form.css`). It contains a full-name field and exclusive radio choices: Coming, Not sure, Not coming. English and German are supported. The floating circular replay icon is retained.
+
+The user explicitly answered: **form design for now; an endpoint will be provided later for submission**. No database, browser storage, network request, external application, or submission success message is implemented. Submit is disabled, and the form explicitly explains that responses are not sent or saved. Do not enable submission until a real endpoint is supplied and integrated with validation, pending/success/error states. Closing/reopening clears the draft.
+
+Native dialog semantics provide modal interaction. Escape, the close button, and the backdrop dismiss it; focus returns to the trigger. Body scrolling is locked while open. Production build passed; browser checks verified name entry, mutually exclusive choices, disabled submission, Escape/close and focus restoration, mobile 390px layout without horizontal overflow, and German labels. The browser console reported no errors.

@@ -8,11 +8,11 @@ const wording = {
     preview: 'A preview with sample photos. Guest memories will appear here once sharing is connected.',
     sample: 'Sample photo', view: 'View photo', close: 'Close photo',
     previous: 'Previous', next: 'Next', of: 'of', empty: 'Our memory wall is waiting for your moments.' },
-  de: { eyebrow: 'DURCH EURE AUGEN', title: 'Erinnerungen, die bleiben',
-    intro: 'Kleine Momente. Vertraute Gesichter. Ein Tag, den wir gemeinsam in Erinnerung behalten.',
-    preview: 'Eine Vorschau mit Beispielfotos. Geteilte Erinnerungen erscheinen hier, sobald die Funktion verbunden ist.',
-    sample: 'Beispielfoto', view: 'Foto ansehen', close: 'Foto schließen',
-    previous: 'Zurück', next: 'Weiter', of: 'von', empty: 'Unsere Fotowand wartet auf eure Erinnerungen.' },
+  yo: { eyebrow: 'NÍPA OJÚ YÍN', title: 'Àwọn ìrántí tí a ṣọ́ mọ́ ọkàn',
+    intro: 'Àwọn ìṣẹ̀lẹ̀ kékeré. Àwọn ojú tí a mọ̀. Ọjọ́ kan láti rántí pa pọ̀.',
+    preview: 'Àwòṣe pẹ̀lú àwọn fọ́tò àpẹẹrẹ. Àwọn ìrántí àlejò yóò hàn níbí nígbà tí a bá so ìpínpín pọ̀.',
+    sample: 'Fọ́tò àpẹẹrẹ', view: 'Wo fọ́tò', close: 'Tì fọ́tò náà',
+    previous: 'Tẹ́lẹ̀', next: 'Tẹ̀lé', of: 'nínú', empty: 'Odi ìrántí wa ń dúró de àwọn ìṣẹ̀lẹ̀ yín.' },
 };
 const textFor = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en || '';
 

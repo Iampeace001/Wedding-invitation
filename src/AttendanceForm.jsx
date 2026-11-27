@@ -11,14 +11,14 @@ const wording = {
     notice: 'Form preview — submissions are not connected yet. Your response will not be sent or saved.',
     submit: 'Submit response', close: 'Close form',
   },
-  de: {
-    eyebrow: 'MIT LIEBE, VON IHNEN', title: 'Teilnahme bestätigen',
-    intro: 'Teilen Sie uns mit, ob Sie mit uns feiern werden.',
-    name: 'Ihr Name', placeholder: 'Vollständigen Namen eingeben',
-    attendance: 'Werden Sie dabei sein?',
-    options: ['Ich komme', 'Noch unsicher', 'Ich komme nicht'],
-    notice: 'Formularvorschau — Antworten können noch nicht gesendet oder gespeichert werden.',
-    submit: 'Antwort senden', close: 'Formular schließen',
+  yo: {
+    eyebrow: 'PẸ̀LÚ ÌFẸ́, LÁTỌ̀DỌ̀ YÍN', title: 'Jẹ́ kí a mọ̀',
+    intro: 'Ẹ jẹ́ kí a mọ̀ bóyá ẹ óo wá sí àjọyọ̀ wa.',
+    name: 'Orúkọ yín', placeholder: 'Tẹ orúkọ kíkún yín sí i',
+    attendance: 'Ṣé ẹ máa wá?',
+    options: ['Mo máa wá', 'N kò tíì dájú', 'N kò ní wá'],
+    notice: 'Àwòṣe fọ́ọ̀mù ni — a kò tíì so ìfiránṣẹ́ pọ̀. A kò ní rán tàbí pa ìdáhùn yín mọ́.',
+    submit: 'Fi ìdáhùn ránṣẹ́', close: 'Tì fọ́ọ̀mù náà',
   },
 };
 

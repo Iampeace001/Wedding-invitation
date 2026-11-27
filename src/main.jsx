@@ -61,7 +61,7 @@ function App(){
     <header className="site-header">
       <a href="#home" className="wordmark" aria-label={`${coupleName}, home`}>S <span>&</span> A</a>
       <nav aria-label="Main navigation"><a href="#invitation">{t.invitation}</a><a href="#celebration">{t.details}</a><a href="#rsvp">{t.rsvp}</a></nav>
-      <div className="languages" aria-label="Language">{['en','de'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div>
+      <div className="languages" aria-label="Language">{['en','yo'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div>
     </header>
     <main id="home" inert={!opened?true:undefined}>
       <InvitationCover t={t} lang={lang} onCalendar={calendar} saved={saved}/>
@@ -88,7 +88,7 @@ function App(){
             <a className="text-button" href={venueMapUrl(invitation.ceremony)} target="_blank" rel="noopener noreferrer">{t.directions}<span>✧</span></a>
           </article>
           <article className="event-card reveal">
-            <div className="illustration hall-scene"><WalimahHall label={lang==='de'?'Ein Festsaal mit Gästen, die langsam zum Eingang gehen':'A celebration hall with guests gently walking toward the entrance'}/></div><p className="eyebrow">{t.walimah}</p>
+            <div className="illustration hall-scene"><WalimahHall label={lang==='yo'?'Gbọngàn ìtẹ́wọ́gbà kan pẹ̀lú àwọn àlejò tí wọ́n ń rìn lọ sí ẹnu-ọ̀nà ní ìdákẹ́jẹ':'A reception hall with guests gently walking toward the entrance'}/></div><p className="eyebrow">{t.reception}</p>
             <h3>{invitation.reception.name}</h3><p className="venue-address">{invitation.reception.address}</p><p>{t.receptionText}</p>
             <p className="event-time">{t.receptionTime}</p>
             <a className="text-button" href={venueMapUrl(invitation.reception)} target="_blank" rel="noopener noreferrer">{t.directions}<span>✧</span></a>
@@ -126,7 +126,7 @@ function App(){
         <button ref={openButton} className="seal" onClick={open} disabled={opening} aria-label={t.open}>S<span>&</span>A</button>
         <p className="open-caption">{t.open}</p><span className="envelope-date">09 {t.month} 2027 · EDE</span><p className="envelope-note">{t.welcome}</p>
       </div>
-      <div className="intro-language languages">{['en','de'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div>
+      <div className="intro-language languages">{['en','yo'].map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div>
       <button className="skip" onClick={finish}>{t.skip}</button>
     </div>}
   </div>

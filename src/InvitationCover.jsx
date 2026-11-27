@@ -20,7 +20,7 @@ export default function InvitationCover({t,lang,onCalendar,saved}) {
       <svg className="cover-gold-arch" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M22 980V260C22 70 200 22 395 22H978V980Z"/><path d="M30 972V260C30 78 202 30 395 30H970V972Z"/></svg>
       <div className="cover-main">
         <p className="bismillah" lang="ar" dir="rtl">{invitation.bismillah}</p>
-        <p className="cover-prelude">{lang==='de'?'Mit Liebe und Dankbarkeit':'With love and gratitude'}</p>
+        <p className="cover-prelude">{lang==='yo'?'Pẹ̀lú ìfẹ́ àti ìdúpẹ́':'With love and gratitude'}</p>
         <h1 id="invitation-title" tabIndex="-1" aria-label={fullCoupleName}>
           <span className="couple-name"><span>{invitation.bride.firstName}</span><small>{invitation.bride.lastName}</small></span>
           <span className="cover-ampersand"><i/><span>&</span><i/></span>
@@ -30,14 +30,14 @@ export default function InvitationCover({t,lang,onCalendar,saved}) {
         <p className="cover-request">{t.request}</p><p className="cover-ceremony">{t.getting}</p>
         <button className="text-button cover-calendar" onClick={onCalendar}>{saved?t.saved:t.calendar}<span aria-hidden="true">✧</span></button>
       </div>
-      <aside className="cover-sidebar" aria-label={lang==='de'?'Veranstaltungsdetails':'Event details'}>
+      <aside className="cover-sidebar" aria-label={lang==='yo'?'Àlàyé ìṣẹ̀lẹ̀':'Event details'}>
         <svg className="cover-sidebar-shape" viewBox="0 0 340 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M340 0C125 25 96 150 82 360L8 1000H340Z"/></svg>
         <div className="cover-facts">
-          <div className="cover-fact"><DetailIcon kind="calendar"/><p className="cover-weekday">{t.weekday}</p><p>{lang==='de'?'9. Januar 2027':'9 January 2027'}</p></div>
-          <div className="cover-fact"><DetailIcon kind="clock"/><p>{lang==='de'?'11:00 Uhr':'11:00 AM'}</p><span className="cover-fact-note">WAT · Nigeria</span></div>
+          <div className="cover-fact"><DetailIcon kind="calendar"/><p className="cover-weekday">{t.weekday}</p><p>{lang==='yo'?'9 Oṣù Kìíní 2027':'9 January 2027'}</p></div>
+          <div className="cover-fact"><DetailIcon kind="clock"/><p>{lang==='yo'?'11:00 Àárọ̀':'11:00 AM'}</p><span className="cover-fact-note">WAT · Nigeria</span></div>
           <div className="cover-fact cover-rsvp"><DetailIcon kind="phone"/><p className="cover-fact-label">RSVP</p>{invitation.contacts.map(contact=><a key={contact.name} href={`tel:${contact.telephone}`}><span>{contact.name}</span><strong>{contact.display}</strong></a>)}</div>
-          <div className="cover-fact cover-venue"><DetailIcon kind="pin"/><p className="cover-fact-label">{lang==='de'?'Ort':'Venue'}</p><a href={venueMapUrl(invitation.ceremony)} target="_blank" rel="noopener noreferrer">{invitation.ceremony.name}<span className="cover-fact-note">{invitation.ceremony.address}</span></a></div>
-          <div className="cover-fact cover-walimah"><p className="cover-fact-label">{t.walimah}</p><p>{lang==='de'?'Unmittelbar danach':'Immediately afterward'}</p><p>{invitation.reception.name}<br/>{invitation.reception.address}</p></div>
+          <div className="cover-fact cover-venue"><DetailIcon kind="pin"/><p className="cover-fact-label">{lang==='yo'?'Ibì':'Venue'}</p><a href={venueMapUrl(invitation.ceremony)} target="_blank" rel="noopener noreferrer">{invitation.ceremony.name}<span className="cover-fact-note">{invitation.ceremony.address}</span></a></div>
+          <div className="cover-fact cover-walimah"><p className="cover-fact-label">{t.reception}</p><p>{lang==='yo'?'Lẹ́sẹ̀kẹsẹ̀ lẹ́yìn èyí':'Immediately afterward'}</p><p>{invitation.reception.name}<br/>{invitation.reception.address}</p></div>
         </div>
       </aside>
       <img className="cover-bouquet cover-bouquet-top" src="/art/ivory-rose-corner.png" alt="" aria-hidden="true" draggable="false"/>

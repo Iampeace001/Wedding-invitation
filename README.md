@@ -1,6 +1,6 @@
 # Shukrat & Ahmad — Nikkah website
 
-A responsive React + Vite website with a GSAP envelope and gate opening, scrolling event details, English/German translations, an event countdown, an ICS calendar download, location link, and a floating replay control.
+A responsive React + Vite website with a GSAP envelope and gate opening, scrolling event details, English/Yorùbá translations, an event countdown, an ICS calendar download, location link, and a floating replay control.
 
 ## Run locally
 
@@ -16,11 +16,11 @@ npm run build
 npm run preview
 ```
 
-The supplied Nikkah invitation is the source for the couple's names, venues, RSVP contacts, Arabic text, and closing wording. The family introduction and parent names were subsequently removed at the user's request. The event is Saturday, January 9, 2027 at 11:00 AM Nigeria time (WAT / Africa/Lagos), equivalent to 10:00 UTC. Walimah follows immediately at Ede Town Hall, Oja Timi; no separate start time or end time was supplied.
+The supplied Nikkah invitation is the source for the couple's names, venues, RSVP contacts, Arabic text, and closing wording. The family introduction and parent names were subsequently removed at the user's request. The event is Saturday, January 9, 2027 at 11:00 AM Nigeria time (WAT / Africa/Lagos), equivalent to 10:00 UTC. The reception follows immediately at Ede Town Hall, Oja Timi; no separate start time or end time was supplied.
 
-`src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/German interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
+`src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/Yorùbá interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
 
-The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque and celebration hall are decorative illustrations, not drawings of the actual venues. The Walimah illustration shows a grand hall with guests gently approaching the entrance. It replaces the earlier boat, pauses its animations offscreen, and respects reduced-motion preferences.
+The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque and reception hall are decorative illustrations, not drawings of the actual venues. The reception illustration shows a grand hall with guests gently approaching the entrance. It replaces the earlier boat, pauses its animations offscreen, and respects reduced-motion preferences.
 
 The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
 
@@ -62,13 +62,13 @@ This is the display preview only. Guest uploads and data storage are not connect
 
 ## Guest words
 
-The **What you say about us** section displays messages in alternating, gently tilted testimonial-style cards. Preview data is in `src/guest-messages.js`, rendering in `src/GuestMessages.jsx` with `guest-messages.css`. The four wishes are clearly labelled samples. Future records can be passed through the messages prop, using stable id, name, message, optional avatar URL, and isSample. Names/messages accept plain strings or English/German objects. Message text is not truncated or rendered as HTML; missing photos use initials.
+The **What you say about us** section displays messages in alternating, gently tilted testimonial-style cards. Preview data is in `src/guest-messages.js`, rendering in `src/GuestMessages.jsx` with `guest-messages.css`. The four wishes are clearly labelled samples. Future records can be passed through the messages prop, using stable id, name, message, optional avatar URL, and isSample. Names/messages accept plain strings or English/Yorùbá objects. Message text is not truncated or rendered as HTML; missing photos use initials.
 
 The Say something about us submission destination/data feed is still pending. No submitted guest messages are stored or automatically loaded yet; the original closing card remains design-only.
 
 ## Prayer wall
 
-**Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using a layered collage of ivory prayer cards with green/gold footer bands. Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/German). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
+**Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using a layered collage of ivory prayer cards with green/gold footer bands. Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/Yorùbá). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
 
 Prayer submissions and their data source remain unconnected. The original closing card is still design-only until the user supplies the destination. Detailed design and checks are in PROJECT_HANDOFF.md.
 

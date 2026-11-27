@@ -25,7 +25,7 @@ function Guest({guest,index}) {
   </g></g>;
 }
 
-export default function WalimahHall({label='A celebration hall with guests gently walking toward the entrance'}) {
+export default function WalimahHall({label='A reception hall with guests gently walking toward the entrance'}) {
   const ref=useRef(null); const [visible,setVisible]=useState(false); const glowId=useId();
   useEffect(()=>{
     if(!('IntersectionObserver' in window)){setVisible(true);return;}

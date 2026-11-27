@@ -8,11 +8,11 @@ const wording = {
     prayer: 'A prayer for us', sample: 'Sample prayer', from: 'From', ameen: 'Ameen', swipe: 'Swipe to read more prayers', browse: 'Guest prayers — scroll horizontally on mobile',
     preview: 'Sample prayers for this preview. Guest prayers will appear here once submissions are connected.',
     empty: 'A little space, waiting for your duas.' },
-  de: { eyebrow: 'IN EUREN DUAS GEBORGEN', title: 'Ein Gebet für uns',
-    intro: 'Eure Duas sind ein kostbares Geschenk für unser gemeinsames Leben.',
-    prayer: 'Ein Gebet für uns', sample: 'Beispielgebet', from: 'Von', ameen: 'Amin', swipe: 'Wischen, um weitere Gebete zu lesen', browse: 'Gebete — auf dem Handy seitlich scrollen',
-    preview: 'Beispielgebete für diese Vorschau. Eure Gebete erscheinen hier, sobald die Übermittlung verbunden ist.',
-    empty: 'Ein kleiner Platz, der auf eure Duas wartet.' },
+  yo: { eyebrow: 'NÍNÚ ÀDÚRÀ YÍN', title: 'Fi àdúrà sílẹ̀ fún wa',
+    intro: 'Àwọn àdúrà yín jẹ́ ẹ̀bùn ẹlẹ́wà tá a máa gbé wọ inú ìgbésí ayé wa pọ̀.',
+    prayer: 'Àdúrà fún wa', sample: 'Àdúrà àpẹẹrẹ', from: 'Láti ọ̀dọ̀', ameen: 'Àmín', swipe: 'Fà sí apá kan láti ka àwọn àdúrà míì', browse: 'Àwọn àdúrà àlejò — yí lọ́ọ̀tún lórí fóònù',
+    preview: 'Àwọn àdúrà àpẹẹrẹ fún àwòṣe yìí. Àwọn àdúrà àlejò yóò hàn níbí nígbà tí a bá so ìfiránṣẹ́ pọ̀.',
+    empty: 'Ibi kékeré kan ń dúró de àwọn àdúrà yín.' },
 };
 const localise = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en || '';
 

@@ -5,8 +5,8 @@ import './guest-cards.css';
 export default function GuestCards({lang}) {
   return <section className="guest-cards-section section-pad" aria-labelledby="guest-cards-title">
     <div className="guest-cards-heading reveal">
-      <p className="eyebrow">{lang==='de'?'MIT EUCH WIRD ES BESONDERS':'SWEETER WITH YOU'}</p>
-      <h2 id="guest-cards-title">{lang==='de'?'Ein Teil unserer Geschichte':'Be part of our story'}</h2>
+      <p className="eyebrow">{lang==='yo'?'PẸ̀LÚ YÍN LÓ DÚN JÙ':'SWEETER WITH YOU'}</p>
+      <h2 id="guest-cards-title">{lang==='yo'?'Ẹ jẹ́ apá kan nínú ìtàn wa':'Be part of our story'}</h2>
     </div>
     <div className="guest-cards-grid">
       {guestCards.map(card=>{

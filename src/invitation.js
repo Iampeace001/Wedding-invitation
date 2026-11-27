@@ -30,7 +30,7 @@ export function calendarContent() {
     'BEGIN:VEVENT', 'UID:shukrat-ahmad-20270109@nikkah.example', 'DTSTAMP:20261126T000000Z',
     `DTSTART:${start}`, `SUMMARY:${escape(`${fullCoupleName} — Nikkah Ceremony`)}`,
     `LOCATION:${escape(`${invitation.ceremony.name}, ${invitation.ceremony.address}`)}`,
-    `DESCRIPTION:${escape('Nikkah at 11:00 AM Nigeria time (WAT). Walimah follows immediately at Ede Town Hall, Oja Timi.')}`,
+    `DESCRIPTION:${escape('Nikkah at 11:00 AM Nigeria time (WAT). The reception follows immediately at Ede Town Hall, Oja Timi.')}`,
     'END:VEVENT', 'END:VCALENDAR'];
   // Fold long property lines so calendar imports work across clients.
   return lines.flatMap(line => {

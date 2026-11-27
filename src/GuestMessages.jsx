@@ -8,11 +8,11 @@ const wording = {
     sample: 'Sample message', guest: 'Our guest',
     preview: 'These are sample messages. Your words will appear here once submissions are connected.',
     empty: 'The first words in our guestbook are still to come.' },
-  de: { script: 'Worte von Herzen', title: 'Was ihr über uns sagt',
-    intro: 'Ein kleiner Ort für eure lieben Worte, gemeinsamen Geschichten und Wünsche für unseren Weg zu zweit.',
-    sample: 'Beispielnachricht', guest: 'Unser Gast',
-    preview: 'Dies sind Beispielnachrichten. Eure Worte erscheinen hier, sobald die Übermittlung verbunden ist.',
-    empty: 'Die ersten Worte in unserem Gästebuch warten noch auf euch.' },
+  yo: { script: 'Àwọn ọ̀rọ̀ láti inú ọkàn', title: 'Ohun tí ẹ sọ nípa wa',
+    intro: 'Ibi kékeré kan fún àwọn ọ̀rọ̀ rere, ìtàn àti ìfẹ́-ọkàn yín fún ìrìnàjò wa pọ̀.',
+    sample: 'Ìfiránṣẹ́ àpẹẹrẹ', guest: 'Àlejò wa',
+    preview: 'Àwọn ìfiránṣẹ́ àpẹẹrẹ wọ̀nyí ni. Àwọn ọ̀rọ̀ yín yóò hàn níbí nígbà tí a bá so ìfiránṣẹ́ pọ̀.',
+    empty: 'Àwọn ọ̀rọ̀ àkọ́kọ́ nínú ìwé àlejò wa kò tíì dé.' },
 };
 const localise = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en || '';
 const initialsFor = name => Array.from(name.trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('')).join('').toLocaleUpperCase();

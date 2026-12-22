@@ -1,7 +1,7 @@
 # Project Handoff State
 
-**Last Updated:** 2026-12-21 WAT (discussion phase: see §4a)
-**Current Phase:** Phase 3 Implementation — mobile/motion/gifts backlog (`_bmad-output/backlog-mobile-motion.md`) S1–S7 complete and committed
+**Last Updated:** 2026-12-22 WAT
+**Current Phase:** Phase 3 Implementation — photo wall horizontal rail and four-photo paging built; viewport verification pending
 **Dev Server:** `volta run --node 22 npm run dev` — http://127.0.0.1:5173/ (system Volta default is Node 14; Vite 7 needs Node 22)
 
 ## 1. Tech Stack & Key Files
@@ -39,6 +39,8 @@
 - [x] S5 Guest wishes: ≤760px shows 4 bubbles + read-more toggle (`GuestMessages.jsx`, `ScrollTrigger.refresh()` on toggle); bubbles slide in from their side.
 - [x] S6 Mobile drawer scales in, links stagger (`--i`).
 - [x] S7 Petal shower (14 CSS petals, z 21) starts at 2.9 s of the opening timeline, unmounted after 4.6 s; not shown on Skip/reduced motion.
+- [ ] Gift card upgrade (2026-12-22): follows the user’s reference card layout. Favicon at top-left with `S&A` tagline; OPay at top-right; account number centered; expiry `01/27` with no label; `Abdulsalam Ahmad` with no cardholder label. After the card enters the left POS’s right-edge slot, its account number fades onto the POS screen. Reduced motion hides the POS. `npm.cmd run build` and `git diff --check` pass. Viewport verification remains pending; Chrome accessibility capture failed on the earlier local preview.
+- [ ] Photo wall update (2026-12-22): all loaded photos are immediately available in snap-aligned horizontal pages of four. Each page restores the previous card styling, with four across on desktop and a 2×2 grid on phones. Horizontal swipe/scroll reaches every page without pressing the button. “Show more photos” stays below as a next-page shortcut and disables at the last page. Build/viewport verification for this navigation update is pending.
 - [x] Next arrow (`NextSection` in `main.jsx`, `.next-section` in `styles.css`): icon-only double-chevron circle (gold double ring, pulsing halo, cascading chevrons; ripple + chevron dive on press) that glides with GSAP `ScrollToPlugin` (power3.inOut, 0.8–1.5 s; instant under reduced motion; temporarily clears html `scroll-behavior`) to the next child of `<main>`, then sweeps a gold line under the header (threshold = scroll-padding-top + 16); hidden on the last section and while the menu/attendance dialog is open; sits above the acknowledge popup on desktop and becomes a circle above Replay on phones. Clicked through all 10 sections at 360/390/1440, EN+YO.
 - [x] Mobile drawer background is now fully opaque (`#fcf8ef`).
 - [x] Acknowledge form: the name field no longer loses focus every second (the countdown re-render re-ran the dialog setup; `onClose` now lives in a ref). The closing-section "Acknowledge this" is now a green pill CTA (`.ack-cta` in `nikkah.css`: gold ring, glow pulse, sheen, twinkling stars; static under reduced motion).
@@ -54,7 +56,7 @@
 - [x] Test/production switch, photo sharing and faster loading (2026-12-21):
   - **`invitation.isProduction`** in `src/invitation.js` (default `false`). While `false`, every day-only feature is visible for testing: the "Today is the day" banner (`#today`), the upload panel (`#share-photos`, inside Memories) with a "Test mode" pill, and the sample photos, prayers and messages. When `true`, samples are hidden, the today banner shows only on 9 Jan 2027, and uploads stay open from 9 Jan through 16 Jan 2027 (`photos.openDaysAfter: 7`; Africa/Lagos dates, `eventPhase()`/`dayFeaturesOn()`/`uploadsOpenOn()` in `src/event.js`). Before the day the panel says "come back on 9 January"; in the week after, its title reads "Share your photos from the day"; after 16 Jan it shows a thank-you.
   - Uploads: `src/photos.js` + `src/PhotoShare.jsx` + `src/photo-share.css`. Unsigned upload to Cloudinary `dgebthjfj`, preset `nikkah_guests`. Photos are compressed in the browser (max 2000px, JPEG 0.85; HEIC falls back to the original file), checked against 10 MB, and capped at 20 per device (confirmed by the user) (soft, localStorage). The optional name goes in Cloudinary `context` (`guest=`). Test uploads are tagged `nikkah-2027-test`; production uses `nikkah-2027`, so test photos never reach the live wall.
-  - Live wall: `MemoriesGallery` reads `res.cloudinary.com/dgebthjfj/image/list/<tag>.json` when the section is near the screen, polls every 60 s while uploads are open, shows newest first, 12 at a time with "Show more photos", and new photos drop in with `.is-new`.
+  - Live wall: `MemoriesGallery` reads `res.cloudinary.com/dgebthjfj/image/list/<tag>.json` when the section is near the screen, polls every 60 s while uploads are open, shows newest first in horizontal pages of four (four across on desktop, 2×2 on phones). All loaded pages are reachable by scrolling; the bottom “Show more photos” button advances to the next page. New photos drop in with `.is-new`.
   - Loading: inline "S & A" splash in `index.html` shows before the JS arrives; Google Fonts load without blocking; the cover rose corners and the blurred `guest-explore` background wait until the window `load` event (or the envelope opening). Throttled to 200 KB/s, first paint went from blank to 1.2 s, and the gates finish 1 s sooner.
   - Verified: mock upload at 390/1440, real Cloudinary returns the friendly "not switched on yet" message, `isProduction: true` hides the banner, test pill, samples and file input. 360/1440 no overflow; the only console line is Cloudinary's 401 until the resource list is un-restricted.
 - Final check: 360/390/1440 no overflow, no console errors; reduced motion leaves gift card, headings and line art fully visible.
@@ -88,7 +90,8 @@ _Status: weak items 1–8 and 10 and all performance/sharing items are resolved 
 - Dead files: `src/Boat.jsx`, `public/art/ivory-rose-corner.png` (1.6 MB PNG fallback still referenced in `<picture>`), `public/art/bosphorus-garden.webp` (confirmed unreferenced). Package name still `diana-richard-invitation`.
 
 ## 3. In Progress / Open Notes
-- [ ] Nothing in progress. New Yorùbá strings for the today banner and photo panel (`src/copy.js`, `src/PhotoShare.jsx`) need a native-speaker check. The user will review all Yorùbá at the end.
+- [ ] Gift card / POS viewport verification is outstanding (see Section 2). Local Node 24.15.0 can build the project, but Volta is not on PATH or in the expected `%LOCALAPPDATA%\Volta\bin` location. Native Chrome accessibility capture failed on the local preview; if that remains unavailable, viewport review may need user screenshots.
+- [ ] New Yorùbá strings for the today banner and photo panel (`src/copy.js`, `src/PhotoShare.jsx`) need a native-speaker check. The user will review all Yorùbá at the end.
 - [x] Absolute OG URLs: `vite.config.js` makes `og:image`/`twitter:image` absolute and adds `og:url` from `SITE_URL` (or Vercel/Netlify production URL) at build. Still set `SITE_URL` once the domain is known if hosting elsewhere. (User supplied a WhatsApp *group invite* link when asked — not the site URL; not used anywhere.)
 - [ ] Yorùbá strings added this session (`Ṣe ẹ̀dà àdírẹ́sì`, `A ti ṣe ẹ̀dà àdírẹ́sì`, `Fi sí kalẹ́ńdà`, `Wo àwọn olùbásọ̀rọ̀`) should be checked by a native speaker.
 
@@ -101,6 +104,8 @@ Approved scope A1–C9 is complete. Remaining items are waiting on user input or
 4. Native-speaker check of new Yorùbá strings (Section 3), now also the gift, WhatsApp, read-more and `nextSection` (`Lọ sí apá tó kàn`, aria-label only) strings. An orthography pass (tone marks, `sí i` spacing) was done 2026-12-21; meaning still needs a native check.
 5. Ideas not yet approved: optional bank logo/QR on the gift card.
 6. Cloudinary console steps (SETUP-GUIDE Part A) are still pending from the user.
+7. Complete 360/390/1440 viewport verification of the reference-layout card, OPay, expiry and POS account-number reveal, then mark it complete here.
+8. Build and verify four-photo horizontal pages at 360/390/1440; confirm touch/keyboard scrolling reaches all pages and the bottom button advances one page.
 ## 4a. Discussion Phase — DO NOT IMPLEMENT until the user says "go ahead"
 Status (2026-12-21): the user is reviewing everything first and will give one go-ahead. Track decisions here; implement nothing from this list until then.
 
@@ -149,7 +154,9 @@ Answered: 1, 4 (event day only; the after-day state is still open), 5 and 6. For
 - Forms save to the Google Sheet (disabled preview only while `sheet.url` is empty). Always fire-and-forget: success shows instantly. Wishes and prayers are open at all times (assumption); guest cards link to in-page sections; samples labelled; no moderation wording.
 - `invitation.isProduction` is the single dev/prod key. Any new day-only feature must be gated with `dayFeaturesOn()` and any sample content with `showSampleContent`, so `false` shows everything for testing and `true` follows the real date. Photos go only to Cloudinary via the unsigned preset; never ship the API secret.
 - EN + YO must both be updated for any copy change.
+- Gift animation stays within the existing green/gold visual system and is disabled when reduced motion is requested; the copy-account control remains outside the animated scene.
+- Gift card reference layout: favicon logo plus `S&A` tagline at top-left, OPay and contactless mark at top-right, account number centered, expiry `01/27`, `Abdulsalam Ahmad` at bottom-left. POS remains on the left with a right-edge reader slot; card moves left and is masked at the edge to read as insertion, then the account number appears on the POS display.
 - Working tree at session start had user-made uncommitted changes: rewritten `AGENT_WORKFLOW.md`; deleted `AGENTS.md`, `ARTWORK.md`, `COVER_ARTWORK.md`, `GUEST_CARD_ARTWORK.md`, `HANDOFF.md`, `PROJECT_HANDOFF.md`. This file recreates `HANDOFF.md` fresh.
 
 ## 6. Exact Next Prompt for New Session
-> "Read `AGENT_WORKFLOW.md` and `HANDOFF.md`. Photos (Cloudinary) and wishes/prayers/attendance (Google Sheet) are built in test mode. If the user has sent the Apps Script `/exec` URL, put it in `sheet.url` and test a real post; confirm the Cloudinary preset and resource list (SETUP-GUIDE Part A). Next topic: couple content (§4a), which needs a go-ahead. Do not re-audit completed work."
+> "Read `AGENT_WORKFLOW.md` and `HANDOFF.md`. Finish build and viewport verification of the gift card gold chip and scroll-triggered POS transition (Section 2 item; code is in `src/main.jsx` and `src/nikkah.css`). Update this handoff when verified."

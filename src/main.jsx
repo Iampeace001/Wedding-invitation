@@ -19,6 +19,8 @@ import './nikkah.css';
 import './cover.css';
 
 gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
+const NIKKAH_CARD_EXPIRY=new Intl.DateTimeFormat('en-GB',{month:'2-digit',year:'2-digit',timeZone:invitation.timeZone}).format(new Date(invitation.start));
+const ACCOUNT_NUMBER_DISPLAY=invitation.gift.accountNumber.replace(/^(\d{3})(\d{3})(\d+)$/,'$1 $2 $3');
 function Ornament({className=''}) { return <svg className={className} viewBox="0 0 240 40" fill="none" aria-hidden="true"><path d="M4 21h70c24 0 30-16 46-16s22 16 46 16h70M68 21c30 0 34 14 52 14s22-14 52-14M99 21l21-12 21 12-21 10z" stroke="currentColor" strokeWidth=".7"/><circle cx="120" cy="21" r="3" fill="currentColor"/></svg> }
 function ClockDigit({char}) {
   const [pair,setPair]=useState({cur:char,prev:null,step:0});
@@ -189,9 +191,18 @@ function App(){
         });
         gsap.timeline({scrollTrigger:{trigger:'.gift-card',start:'top 88%',once:true}})
           .from('.gift-card',{opacity:0,y:60,rotateX:28,transformPerspective:900,transformOrigin:'50% 100%',duration:1.1,ease:'power3.out',clearProps:'transform,opacity'})
-          .from('.gift-card-top, .gift-number, .gift-name',{opacity:0,y:10,duration:.5,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'},'-=.55')
+          .from('.gift-card-top, .gift-number, .gift-card-date, .gift-name',{opacity:0,y:10,duration:.5,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'},'-=.55')
           .fromTo('.gift-sheen',{xPercent:-160},{xPercent:420,duration:1.4,ease:'power2.inOut'},'-=.3')
           .from('.gift-copy',{opacity:0,y:12,duration:.5,ease:'power2.out',clearProps:'transform,opacity'},'-=1');
+        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          gsap.timeline({scrollTrigger:{trigger:'.gift-stage',start:'top 75%',end:'bottom 45%',scrub:.8,invalidateOnRefresh:true}})
+            .fromTo('.gift-pos',{autoAlpha:0,x:-18,scale:.9,rotateY:-10},{autoAlpha:1,x:0,scale:1,rotateY:0,ease:'none'},0)
+            .fromTo('.gift-card',{x:0,rotateY:0,rotateZ:0,scale:1},{x:()=>{const stage=document.querySelector('.gift-stage'),pos=document.querySelector('.gift-pos'),card=document.querySelector('.gift-card');return pos.offsetLeft+pos.offsetWidth-(stage.clientWidth-card.offsetWidth)-card.offsetWidth*.43},rotateY:6,rotateZ:-1,scale:.94,ease:'none'},.28)
+            .to('.gift-card',{x:()=>{const stage=document.querySelector('.gift-stage'),pos=document.querySelector('.gift-pos'),card=document.querySelector('.gift-card');return(pos.offsetLeft+pos.offsetWidth-(stage.clientWidth-card.offsetWidth)-card.offsetWidth*.43)*.88},rotateY:2,rotateZ:0,scale:.96,ease:'none'},.82)
+            .fromTo('.gift-pos-screen',{opacity:.35},{opacity:1,ease:'none'},.75)
+            .fromTo('.gift-pos-idle',{autoAlpha:1},{autoAlpha:0,duration:.12,ease:'none'},1.25)
+            .fromTo('.gift-pos-account',{autoAlpha:0,y:3},{autoAlpha:1,y:0,duration:.12,ease:'none'},1.25);
+        }
         gsap.from('.rsvp-contact',{opacity:0,y:30,duration:.8,stagger:.15,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.rsvp-contacts',start:'top 90%',once:true}});
         gsap.from('.guest-card',{opacity:0,y:26,scale:.98,duration:.8,stagger:.1,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.guest-cards-grid',start:'top 90%',once:true}});
         if(document.querySelector('.memory-slot'))gsap.from('.memory-slot',{opacity:0,y:28,scale:.96,duration:.85,stagger:.11,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.memory-collage',start:'top 88%',once:true}});
@@ -318,11 +329,15 @@ function App(){
       </div></section>
       <section className="gift-section section-pad" id="gifts" aria-labelledby="gift-heading">
         <div className="reveal"><p className="eyebrow">{t.giftEyebrow}</p><h2 id="gift-heading">{t.giftTitle}</h2><p>{t.giftText}</p></div>
-        <div className="gift-card">
-          <span className="gift-sheen" aria-hidden="true"/>
-          <div className="gift-card-top"><span className="gift-mark" aria-hidden="true">S<i>&</i>A</span><span className="gift-bank"><small>{t.bank}</small>{invitation.gift.bank}</span></div>
-          <p className="gift-number"><small>{t.accountNumber}</small><strong aria-label={invitation.gift.accountNumber.split('').join(' ')}>{invitation.gift.accountNumber.replace(/^(\d{3})(\d{3})(\d+)$/,'$1 $2 $3')}</strong></p>
-          <p className="gift-name"><small>{t.accountName}</small>{invitation.gift.accountName}</p>
+        <div className="gift-stage">
+          <div className="gift-pos" aria-hidden="true"><div className="gift-pos-screen"><span className="gift-pos-idle"><i/><i/><i/></span><strong className="gift-pos-account">{ACCOUNT_NUMBER_DISPLAY}</strong></div><div className="gift-pos-brand">S&nbsp; &amp; &nbsp;A</div><div className="gift-pos-pad">{['1','2','3','4','5','6','7','8','9','•','0','↵'].map(key=><i key={key}>{key}</i>)}</div><div className="gift-pos-slot"/></div>
+          <div className="gift-card">
+            <span className="gift-sheen" aria-hidden="true"/>
+            <div className="gift-card-top"><span className="gift-card-brand"><img src="/favicon.svg" alt="" aria-hidden="true"/><span>S&amp;A</span></span><span className="gift-card-bank"><span>{invitation.gift.bank}</span><svg className="gift-contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M16 2a14 14 0 0 1 0 20"/></svg></span></div>
+            <p className="gift-number"><strong aria-label={`${t.accountNumber}: ${invitation.gift.accountNumber.split('').join(' ')}`}>{ACCOUNT_NUMBER_DISPLAY}</strong></p>
+            <p className="gift-card-date"><strong>{NIKKAH_CARD_EXPIRY}</strong></p>
+            <p className="gift-name"><span>{invitation.gift.cardholderName}</span></p>
+          </div>
         </div>
         <button type="button" className={`gift-copy${accountCopied?' is-copied':''}`} onClick={copyAccount}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{accountCopied?<path d="m5 12.5 4.5 4.5L19 7.5"/>:<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></>}</svg>

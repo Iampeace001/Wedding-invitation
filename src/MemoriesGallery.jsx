@@ -87,15 +87,18 @@ function PhotoViewer({ memories, index, setIndex, lang, onClose }) {
   </dialog>;
 }
 
-const PAGE = 12;
+const PAGE = 4;
 
 export default function MemoriesGallery({ lang, samples = sampleMemories, uploadsOpen = false }) {
   const [selected, setSelected] = useState(null);
   const [guestPhotos, setGuestPhotos] = useState([]);
-  const [shown, setShown] = useState(PAGE);
+  const [activePage, setActivePage] = useState(0);
   const section = useRef(null);
+  const rail = useRef(null);
   const t = wording[lang];
   const memories = [...guestPhotos, ...samples];
+  const pages = [];
+  for (let start = 0; start < memories.length; start += PAGE) pages.push(memories.slice(start, start + PAGE));
 
   // Guest photos are fetched only once the wall is near the screen, then refreshed each minute while uploads are open.
   useEffect(() => {
@@ -118,6 +121,10 @@ export default function MemoriesGallery({ lang, samples = sampleMemories, upload
   }, [uploadsOpen]);
 
   const addUploaded = memory => setGuestPhotos(current => [{ ...memory, isNew: true, local: true }, ...current.filter(photo => photo.id !== memory.id)]);
+  const showNextPage = () => {
+    const next = Math.min(activePage + 1, pages.length - 1);
+    rail.current?.scrollTo({ left: next * rail.current.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   return <section ref={section} id="memories" className="memories-section section-pad" aria-labelledby="memories-title">
     <div className="memories-heading reveal">
@@ -127,24 +134,29 @@ export default function MemoriesGallery({ lang, samples = sampleMemories, upload
       <span className="memories-ornament" aria-hidden="true">✧</span>
     </div>
     <PhotoShare lang={lang} open={uploadsOpen} onUploaded={addUploaded}/>
-    {memories.length ? <ul className="memory-collage">
-      {memories.slice(0, shown).map((memory, index) => <li className={`memory-slot${memory.isNew ? ' is-new' : ''}`} key={memory.id}>
-        <button type="button" className="memory-print" aria-haspopup="dialog"
-          aria-label={`${t.view}: ${textFor(memory.caption, lang) || textFor(memory.alt, lang)}`}
-          onClick={() => setSelected(index)}>
-          <span className="memory-image">
-            <img src={memory.src} alt={textFor(memory.alt, lang)} loading="lazy" decoding="async"/>
-            {memory.isSample && <span className="memory-sample">{t.sample}</span>}
-            <span className="memory-enlarge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+    {memories.length ? <div ref={rail} className="memory-rail" role="region" aria-label={t.title} tabIndex={0} onScroll={event => {
+      const page = Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth);
+      setActivePage(current => current === page ? current : page);
+    }}>
+      {pages.map((page, pageIndex) => <ul className="memory-collage" aria-label={`${t.title} ${pageIndex + 1}`} key={`memory-page-${pageIndex}`}>
+        {page.map((memory, index) => <li className={`memory-slot${memory.isNew ? ' is-new' : ''}`} key={memory.id}>
+          <button type="button" className="memory-print" aria-haspopup="dialog"
+            aria-label={`${t.view}: ${textFor(memory.caption, lang) || textFor(memory.alt, lang)}`}
+            onClick={() => setSelected(pageIndex * PAGE + index)}>
+            <span className="memory-image">
+              <img src={memory.src} alt={textFor(memory.alt, lang)} loading="lazy" decoding="async"/>
+              {memory.isSample && <span className="memory-sample">{t.sample}</span>}
+              <span className="memory-enlarge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+              </span>
             </span>
-          </span>
-          {memory.caption && <span className="memory-caption">{textFor(memory.caption, lang)}</span>}
-          {memory.contributor && <span className="memory-contributor">{memory.contributor}</span>}
-        </button>
-      </li>)}
-    </ul> : <p className="memories-empty">{t.empty}</p>}
-    {memories.length > shown && <button type="button" className="memories-more" onClick={() => setShown(count => count + PAGE)}>{t.more}</button>}
+            {memory.caption && <span className="memory-caption">{textFor(memory.caption, lang)}</span>}
+            {memory.contributor && <span className="memory-contributor">{memory.contributor}</span>}
+          </button>
+        </li>)}
+      </ul>)}
+    </div> : <p className="memories-empty">{t.empty}</p>}
+    {!!memories.length && <button type="button" className="memories-more" onClick={showNextPage} disabled={pages.length <= 1 || activePage >= pages.length - 1}>{t.more}</button>}
     {memories.some(memory => memory.isSample) && <p className="memories-preview">{t.preview}</p>}
     {selected !== null && <PhotoViewer memories={memories} index={selected} setIndex={setSelected} lang={lang} onClose={() => setSelected(null)}/>}
   </section>;

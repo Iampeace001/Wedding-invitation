@@ -10,7 +10,7 @@ export const invitation = {
     { name: 'Abdulmuiz', display: '09032923700', telephone: '+2349032923700' },
     { name: 'Saheed', display: '08102658833', telephone: '+2348102658833' },
   ],
-  gift: { accountName: 'Abdulsalam A.', accountNumber: '8164671994', bank: 'OPay' },
+  gift: { accountName: 'Abdulsalam A.', cardholderName: 'Abdulsalam Ahmad', accountNumber: '8164671994', bank: 'OPay' },
   bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   verse: 'وَخَلَقْنَاكُمْ أَزْوَاجًا',
   translation: 'And We created you in pairs',

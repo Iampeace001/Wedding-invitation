@@ -10,17 +10,31 @@ export const invitation = {
     { name: 'Abdulmuiz', display: '09032923700', telephone: '+2349032923700' },
     { name: 'Saheed', display: '08102658833', telephone: '+2348102658833' },
   ],
+  gift: { accountName: 'Abdulsalam A.', accountNumber: '8164671994', bank: 'OPay' },
   bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   verse: 'وَخَلَقْنَاكُمْ أَزْوَاجًا',
   translation: 'And We created you in pairs',
   verseReference: 'Qur’an 78:8',
+  // false = testing: day-only features (photo upload, "today" banner) show now, sample walls show, and a Test mode badge appears.
+  // true = live: set this before sending the link. Uploads open only on the event day (Lagos time) and samples are hidden.
+  isProduction: false,
+  // Guest photos go to Cloudinary through an unsigned upload preset; no secret is ever needed in the browser.
+  photos: { cloudName: 'dgebthjfj', uploadPreset: 'nikkah_guests', tag: 'nikkah-2027', maxFileMB: 10, maxPerGuest: 20, openDaysAfter: 7 },
+  // Wishes, prayers, attendance and a photo log are saved in a Google Sheet through an Apps Script web app.
+  // Paste the web app URL (ends in /exec) here; see SETUP-GUIDE.md. Empty = forms show a "not connected yet" preview.
+  // Posts show as sent instantly and save in the background (test and live alike).
+  sheet: { url: 'https://script.google.com/macros/s/AKfycbzXOgRUzh_Upj5Y4sNUyje9sY1od9JNEVpi9bEy3LSo4qDr96akYvsnE7rXYPBC6ttI0w/exec' },
 };
+export const showSampleContent = !invitation.isProduction;
 
 export const coupleName = `${invitation.bride.firstName} & ${invitation.groom.firstName}`;
 export const fullCoupleName = `${invitation.bride.firstName} ${invitation.bride.lastName} & ${invitation.groom.firstName} ${invitation.groom.lastName}`;
-export function venueMapUrl(venue) {
+export function venueAddress(venue) {
   const city = venue.address === 'Ede' ? '' : ', Ede';
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venue.address}${city}, Nigeria`)}`;
+  return `${venue.name}, ${venue.address}${city}, Nigeria`;
+}
+export function venueMapUrl(venue) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueAddress(venue))}`;
 }
 
 export function calendarContent() {

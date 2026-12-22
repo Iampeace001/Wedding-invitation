@@ -13,7 +13,7 @@ function DetailIcon({kind}) {
 
 function Flourish(){return <svg className="cover-flourish" viewBox="0 0 260 34" fill="none" aria-hidden="true"><path d="M3 18h66q29 0 37-10t24 10q9-20 24-10t37 10h66M48 18q30-18 52 0M160 18q25-18 52 0M113 18l17-9 17 9-17 9z" stroke="currentColor" strokeWidth="1"/><path d="m126 18 4-3 4 3-4 3z" fill="currentColor"/></svg>}
 
-export default function InvitationCover({t,lang,onCalendar,saved}) {
+export default function InvitationCover({t,lang,onCalendar,saved,artReady=true}) {
   return <section className="hero invitation-cover" id="invitation" aria-labelledby="invitation-title">
     <div className="cover-card">
       <div className="cover-paper-grain" aria-hidden="true"/>
@@ -35,13 +35,17 @@ export default function InvitationCover({t,lang,onCalendar,saved}) {
         <div className="cover-facts">
           <div className="cover-fact"><DetailIcon kind="calendar"/><p className="cover-weekday">{t.weekday}</p><p>{lang==='yo'?'9 Oṣù Kìíní 2027':'9 January 2027'}</p></div>
           <div className="cover-fact"><DetailIcon kind="clock"/><p>{lang==='yo'?'11:00 Àárọ̀':'11:00 AM'}</p><span className="cover-fact-note">WAT · Nigeria</span></div>
-          <div className="cover-fact cover-rsvp"><DetailIcon kind="phone"/><p className="cover-fact-label">RSVP</p>{invitation.contacts.map(contact=><a key={contact.name} href={`tel:${contact.telephone}`}><span>{contact.name}</span><strong>{contact.display}</strong></a>)}</div>
+          <div className="cover-fact cover-rsvp"><DetailIcon kind="phone"/><p className="cover-fact-label">RSVP</p><a href="#rsvp">{t.rsvpContacts}<span className="cover-fact-note" aria-hidden="true">↓</span></a></div>
           <div className="cover-fact cover-venue"><DetailIcon kind="pin"/><p className="cover-fact-label">{lang==='yo'?'Ibì':'Venue'}</p><a href={venueMapUrl(invitation.ceremony)} target="_blank" rel="noopener noreferrer">{invitation.ceremony.name}<span className="cover-fact-note">{invitation.ceremony.address}</span></a></div>
           <div className="cover-fact cover-walimah"><p className="cover-fact-label">{t.reception}</p><p>{lang==='yo'?'Lẹ́sẹ̀kẹsẹ̀ lẹ́yìn èyí':'Immediately afterward'}</p><p>{invitation.reception.name}<br/>{invitation.reception.address}</p></div>
         </div>
       </aside>
-      <img className="cover-bouquet cover-bouquet-top" src="/art/ivory-rose-corner.png" alt="" aria-hidden="true" draggable="false"/>
-      <img className="cover-bouquet cover-bouquet-bottom" src="/art/ivory-rose-corner.png" alt="" aria-hidden="true" draggable="false"/>
+      <picture className="cover-bouquet cover-bouquet-top" aria-hidden="true">
+        {artReady&&<img src="/art/ivory-rose-corner.webp" alt="" draggable="false" decoding="async"/>}
+      </picture>
+      <picture className="cover-bouquet cover-bouquet-bottom" aria-hidden="true">
+        {artReady&&<img src="/art/ivory-rose-corner.webp" alt="" draggable="false" decoding="async"/>}
+      </picture>
     </div>
     <a href="#countdown" className="cover-continue">{t.scroll}<span aria-hidden="true">✧</span></a>
   </section>;

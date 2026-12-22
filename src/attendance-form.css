@@ -1,21 +1,24 @@
 .attendance-dialog {
-  width: min(540px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
+  width: min(540px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
   overflow-y: auto;
   margin: auto;
-  padding: 44px 36px 32px;
+  padding: 46px 36px 32px;
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--gold);
-  border-radius: 120px 120px 12px 12px / 50px 50px 12px 12px;
+  border-radius: 96px 96px 14px 14px / 40px 40px 14px 14px;
   box-shadow: 0 24px 90px #10291f55;
-  font-family: 'Jost', sans-serif;
+  font-family: var(--sans);
   font-size: 16px;
   font-weight: 400;
+  animation: attendance-modal-in .28s cubic-bezier(.22, 1, .36, 1);
 }
-.attendance-dialog::backdrop { background: #10291f9c; backdrop-filter: blur(5px); }
-.attendance-close { position: absolute; right: 18px; top: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
-.attendance-close:hover { background: #ad852d15; }
+.attendance-dialog::backdrop { background: #10291f9c; backdrop-filter: blur(5px); animation: attendance-backdrop-in .24s ease-out; }
+.attendance-close { position: absolute; right: 24px; top: 20px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ad852d45; background: #fffcf5; transition: background-color .2s ease, border-color .2s ease, transform .18s ease; }
+.attendance-close:hover { background: #ad852d18; border-color: var(--gold); }
+.attendance-close:active { transform: scale(.94); background: #ad852d24; }
+.attendance-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .attendance-close svg { width: 22px; height: 22px; }
 .attendance-heading { text-align: center; }
 .attendance-flower { color: var(--gold); font-size: 28px; }
@@ -29,11 +32,57 @@
 .attendance-dialog input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .attendance-dialog fieldset { padding: 0; margin: 26px 0 0; border: 0; min-width: 0; }
 .attendance-options { display: flex; flex-direction: column; gap: 9px; }
-.attendance-option { display: flex; align-items: center; gap: 12px; min-height: 49px; padding: 12px 15px; border: 1px solid #ad852d55; border-radius: 4px; cursor: pointer; }
-.attendance-option:has(input:checked) { border-color: var(--ink); background: #173d2c0b; }
-.attendance-option:hover { background: #ad852d0b; }
+.attendance-option { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 12px 15px; border: 1px solid #ad852d55; border-radius: 6px; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .16s ease, box-shadow .2s ease; }
+.attendance-option:has(input:checked) { border-color: var(--ink); background: linear-gradient(90deg, #173d2c0d, #ad852d14); box-shadow: 0 3px 12px #173d2c12; font-weight: 500; }
+.attendance-option:hover { background: #ad852d0d; }
+.attendance-option:active { transform: scale(.988); }
 .attendance-option input { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
 .attendance-notice { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 22px 0 16px; }
-.attendance-submit { width: 100%; min-height: 48px; border-radius: 4px; color: var(--paper); background: var(--ink); font-size: 16px; }
+.attendance-actions { display: flex; flex-direction: column; gap: 10px; }
+.attendance-submit { width: 100%; min-height: 48px; border-radius: 6px; color: var(--paper); background: var(--ink); font-size: 16px; }
 .attendance-submit:disabled { opacity: .55; cursor: not-allowed; }
-@media (max-width: 480px) { .attendance-dialog { padding: 40px 22px 24px; } }
+.attendance-cancel { width: 100%; min-height: 46px; border-radius: 6px; border: 1px solid #ad852d66; background: #fffcf5; color: var(--ink); font-size: 15px; transition: background-color .2s ease, border-color .2s ease, transform .16s ease; }
+.attendance-cancel:hover { background: #ad852d14; border-color: var(--gold); }
+.attendance-cancel:active { transform: scale(.988); }
+.attendance-public-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #ad852d2e; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-align: center; }
+.attendance-public-note span { color: var(--gold); }
+
+.acknowledge-popup { position: fixed; z-index: 14; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 12px 10px 18px; border-radius: 999px; border: 1px solid #ad852d85; background: #fcf8eff7; backdrop-filter: blur(12px); box-shadow: 0 16px 42px #10291f2e, 0 2px 8px #10291f14; color: var(--ink); animation: acknowledge-popup-in .32s cubic-bezier(.22, 1, .36, 1); }
+.acknowledge-popup-copy { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 19px; line-height: 1.25; white-space: nowrap; }
+.acknowledge-popup-star { color: var(--gold); font-size: 16px; }
+.acknowledge-popup-actions { display: flex; align-items: center; gap: 6px; }
+.acknowledge-popup-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: .8px; white-space: nowrap; transition: background-color .2s ease, transform .16s ease; }
+.acknowledge-popup-btn span:last-child { color: #e2c579; }
+.acknowledge-popup-btn:hover { background: #234c39; }
+.acknowledge-popup-btn:active { transform: scale(.97); }
+.acknowledge-popup-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ad852d40; background: #fffcf5cc; display: grid; place-items: center; color: var(--ink); flex-shrink: 0; transition: background-color .2s ease, transform .16s ease; }
+.acknowledge-popup-close svg { width: 18px; height: 18px; }
+.acknowledge-popup-close:hover { background: #ad852d18; }
+.acknowledge-popup-close:active { transform: scale(.93); }
+@keyframes acknowledge-popup-in { from { opacity: 0; transform: translate(-50%, 16px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes acknowledge-popup-mobile-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 760px) {
+  .acknowledge-popup { left: 14px; right: 70px; bottom: max(16px, env(safe-area-inset-bottom)); transform: none; border-radius: 18px; padding: 10px 10px 10px 14px; gap: 10px; animation-name: acknowledge-popup-mobile-in; }
+  .acknowledge-popup-copy { font-size: 16.5px; white-space: normal; }
+  .acknowledge-popup-btn { padding: 8px 13px; font-size: 12px; letter-spacing: .5px; }
+}
+@media (max-width: 400px) {
+  .acknowledge-popup { flex-wrap: wrap; padding: 10px 12px 12px; gap: 10px; }
+  .acknowledge-popup-copy { min-height: 36px; width: calc(100% - 44px); font-size: 16px; }
+  .acknowledge-popup-actions { width: 100%; }
+  .acknowledge-popup-btn { flex: 1; }
+  .acknowledge-popup-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; }
+}
+@keyframes attendance-modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes attendance-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 480px) {
+  .attendance-dialog { padding: 34px 20px 20px; border-radius: 72px 72px 14px 14px / 30px 30px 14px 14px; }
+  .attendance-close { right: 14px; top: 14px; }
+  .attendance-eyebrow { margin: 6px 0 8px; }
+  .attendance-heading h2 { margin-bottom: 8px; }
+  .attendance-dialog form { margin-top: 18px; }
+  .attendance-dialog fieldset { margin-top: 16px; }
+  .attendance-option { min-height: 46px; padding: 10px 14px; }
+  .attendance-notice { margin: 15px 0 12px; font-size: 13.5px; }
+  .attendance-public-note { margin-top: 11px; padding-top: 10px; font-size: 12px; }
+}

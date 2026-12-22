@@ -20,27 +20,29 @@ The supplied Nikkah invitation is the source for the couple's names, venues, RSV
 
 `src/invitation.js` holds the invitation details and generates the calendar download. `src/event.js` derives the countdown from the same event timestamp. English/Yorùbá interface wording is in `src/copy.js`; names and Arabic source text remain unchanged in both languages. `src/nikkah.css` applies the approved ivory, green, and gold palette. The supplied source image is `C:\Users\Abdulmuiz\Downloads\Nikkah invitation — Shukrat & Ahmad@3x.png`.
 
-The two RSVP links open the device's telephone handler; the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. The mosque and reception hall are decorative illustrations, not drawings of the actual venues. The reception illustration shows a grand hall with guests gently approaching the entrance. It replaces the earlier boat, pauses its animations offscreen, and respects reduced-motion preferences.
+Each RSVP contact has **Call** (`tel:`) and **WhatsApp** (`wa.me` with a prefilled EN/YO greeting); the website does not collect submissions. Each venue has a Google Maps search link using its supplied name/address, rather than an independently verified map pin. Each venue card also has **Copy address**, which copies the same name/address text and falls back to `execCommand` where in-app browsers block the clipboard API. The Nikkah card has **Add to calendar**, which downloads the same `.ics` as the cover's **Save the date**. The mosque and reception hall are decorative illustrations, not drawings of the actual venues. The reception illustration shows a grand hall with guests gently approaching the entrance. It replaces the earlier boat, pauses its animations offscreen, and respects reduced-motion preferences.
 
-The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control.
+The **Gifts** section (`#gifts`, after RSVP) shows the account from `invitation.gift` in `src/invitation.js` on a green bank card; **Copy account number** copies the raw digits with the same clipboard fallback. Scroll motion lives in the GSAP context in `src/main.jsx`: section headings rise from a mask, the Qur'an verse wipes in right to left, ornaments and the mosque/hall line art draw themselves, and the gift card tilts up with one gold sheen. A short petal shower plays as the gates open. A floating gold-ringed double-arrow button (no label; `aria-label` "Go to the next section") glides to the following section with a GSAP ScrollTo ease, a press ripple and a gold line sweeping under the header on arrival; guests can still scroll freely, and it hides on the last section. On phones the guest wishes show four bubbles with a read-more toggle. All of it is skipped under `prefers-reduced-motion`.
 
-The floral artwork is an interpretation of the original reference video. The old Bosphorus background is retained as an unused asset; the real invitation uses an ivory garden background with the floral arbour. Typography uses Google Fonts with local browser fallbacks. The opening can be skipped or replayed and respects reduced-motion preferences.
+The bottom-right circular replay icon returns to the envelope so visitors can open the invitation again. It replaces the earlier sound control. To avoid covering text, it is tucked away while the cover card fills most of the screen and while the visitor scrolls down. It returns 0.7 s after scrolling stops, or as soon as they scroll up.
 
-The revised opening uses separate transparent flower-covered gate leaves, a stationary floral arbour behind them, and an ivory satin bow. It pauses on the floral entrance before opening, then moves into the matching floral invitation. See `ARTWORK.md` for the three additional generated assets and their exact prompts.
+The floral artwork is an interpretation of the original reference video. The invitation uses an ivory garden background with the floral arbour. Typography uses Google Fonts with local browser fallbacks. The opening can be skipped or replayed and respects reduced-motion preferences.
 
-The first invitation page uses ivory rose corners and a curved deep-green panel inspired by the user's later stationery reference. Its live text, calendar button, telephone links, and venue link are in `src/InvitationCover.jsx`; styles are in `src/cover.css`. See `COVER_ARTWORK.md` for the corner asset and its generation prompt.
+The revised opening uses separate transparent flower-covered gate leaves, a stationary floral arbour behind them, and an ivory satin bow. It pauses on the floral entrance before opening, then moves into the matching floral invitation. See `ARTWORK.md` in Git history (`git show 046ebd1:ARTWORK.md`) for the three additional generated assets and their exact prompts.
+
+The first invitation page uses ivory rose corners and a curved deep-green panel inspired by the user's later stationery reference. Its live text, calendar button, venue link and RSVP link (jumps to the RSVP section, which holds the only copy of the telephone numbers) are in `src/InvitationCover.jsx`; styles are in `src/cover.css`. See `COVER_ARTWORK.md` in Git history (`git show 046ebd1:COVER_ARTWORK.md`) for the corner asset and its generation prompt.
 
 ## Closing cards and future links
 
 The final two-by-two photo grid contains **Say something about us**, **Share memories**, **Explore**, and **Leave a prayer for us**. The user requested visual cards only at this stage. Add each supplied destination to its `href` in `src/guest-cards.js` when it is provided. With a null destination, the tile is intentionally noninteractive. Explore is intended for the couple's story and photos. There is no submission form, upload service, or guestbook backend.
 
-The decorative images are saved as `public/art/guest-words.webp`, `guest-memories.webp`, `guest-explore.webp`, and `guest-prayers.webp`. They do not depict the actual couple or venues. Exact built-in imagegen prompts are in `GUEST_CARD_ARTWORK.md`.
+The decorative images are saved as `public/art/guest-words.webp`, `guest-memories.webp`, `guest-explore.webp`, and `guest-prayers.webp`. They do not depict the actual couple or venues. The original image-generation prompts were in `GUEST_CARD_ARTWORK.md`, removed from the working tree but kept in Git history (e.g. `git show 046ebd1:GUEST_CARD_ARTWORK.md`).
 
 ## Continuing in a fresh session
 
-Open `C:\Users\Abdulmuiz\Documents\ChatGPT\wedding` or its `invitation` app directory and ask Codex to read `AGENTS.md` and `PROJECT_HANDOFF.md`. The root workspace also has an `AGENTS.md` pointing into this app. Preserve the project folder; no chat history is required to locate the current source, design decisions, pending links, or run commands.
+To resume work in a new session, ask the agent to read `AGENT_WORKFLOW.md` and `HANDOFF.md` in this folder. They hold the current status, design decisions, pending inputs and run commands, so no chat history is needed.
 
-Commit every completed and verified change before starting the next one, as requested by the user. Check `git status` and `git log` when resuming. Run npm commands inside `invitation/`, not the outer workspace.
+Commit every completed and verified change before starting the next one, as requested by the user. Check `git status` and `git log` when resuming. Run npm commands from this folder with Node 22 (`volta run --node 22 npm run dev`); see `AGENTS.md`.
 
 ## Artwork provenance
 
@@ -54,11 +56,13 @@ The closing **Acknowledge this** button opens a form inside the website. Guests 
 
 The favicon is `public/favicon.svg`, an ivory SA monogram with gold details on deep green, declared in `index.html`.
 
+Link previews (WhatsApp, iMessage, social) use the Open Graph and Twitter tags in `index.html` with `public/og-image.jpg` (1200×630, rendered from the envelope screen). WhatsApp needs an absolute image URL, so `vite.config.js` rewrites `og:image` and `twitter:image` to absolute URLs and adds `og:url` at build time from `SITE_URL` (e.g. `SITE_URL=https://example.com npm run build`), or automatically from the Vercel/Netlify production URL. Without one, the paths stay relative. Google Fonts load from a single preconnected `<link>` in `index.html`, not from CSS `@import`. UI text uses the `--sans` variable. It is Jost in English, but switches to Mulish under `:lang(yo)`, because Jost has no glyphs for Yorùbá letters (ẹ, ọ, ṣ and their tone-marked forms). Cormorant Garamond and Great Vibes cover Yorùbá fully.
+
 ## Memory gallery
 
 A tilted, overlapping photo collage appears below the four closing cards. The four decorative sample photos are configured in `src/memories.js` and are explicitly labelled as samples. `src/MemoriesGallery.jsx` renders all supplied records and opens photos in an in-site viewer with previous/next controls. Pass a real `memories` array when the approved guest-photo source is available; record fields are documented in the data file. An empty array shows the empty state. The layout uses four columns on desktop and two on mobile.
 
-This is the display preview only. Guest uploads and data storage are not connected. Replace samples with approved real photos when the submission/data workflow is supplied; retain meaningful alt text and stable IDs. Generated artwork provenance is in `GUEST_CARD_ARTWORK.md`.
+This is the display preview only. Guest uploads and data storage are not connected. Replace samples with approved real photos when the submission/data workflow is supplied; retain meaningful alt text and stable IDs. Generated artwork provenance is in `GUEST_CARD_ARTWORK.md` in Git history.
 
 ## Guest words
 
@@ -68,15 +72,15 @@ The Say something about us submission destination/data feed is still pending. No
 
 ## Prayer wall
 
-**Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using a layered collage of ivory prayer cards with green/gold footer bands. Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/Yorùbá). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
+**Leave a prayer for us** appears after the memory gallery and directly before **What you say about us**, using straight ivory prayer cards with green/gold footer bands in an even, non-overlapping grid (three columns on desktop, two on tablet). Six labelled example duas are in `src/prayers.js`; these are not real submissions or quoted scripture. `PrayerWall.jsx` accepts an approved prayers array (id, message, optional name/title/theme/isSample; text can be plain or English/Yorùbá). All prayers render in wrapping rows with responsive desktop/tablet/mobile layouts. An empty list has an empty state.
 
-Prayer submissions and their data source remain unconnected. The original closing card is still design-only until the user supplies the destination. Detailed design and checks are in PROJECT_HANDOFF.md.
+Prayer submissions and their data source remain unconnected. The original closing card is still design-only until the user supplies the destination. Current status is in HANDOFF.md.
 
 ## Latest mobile and message layouts
 
-On phones up to 600px, prayers are a horizontally scrollable single row with snapping, a scrollbar and a swipe hint, reducing the vertical page length. Desktop/tablet keep the layered collage. The focusable list also supports native keyboard scrolling.
+On phones up to 600px, prayers are a horizontally scrollable single row with snapping, a scrollbar and a swipe hint, reducing the vertical page length. Desktop/tablet use the straight card grid. The focusable list also supports native keyboard scrolling.
 
-What you say about us now uses floating chat-style bubbles over a blurred decorative garden background with the forest-green overlay, small avatars/initials and decorative gold hearts. Eight labelled sample messages demonstrate it. Hearts do not submit reactions. Submission/data sources remain pending. These designs replace the earlier vertical phone prayer stack and testimonial-style message cards.
+What you say about us now uses floating chat-style bubbles over a blurred decorative garden background with the forest-green overlay, small avatars/initials and decorative gold hearts. Eight labelled sample messages (plain text, no emoji) demonstrate it. On phones up to 420px the bubbles form a single staggered column so words never split mid-word. Hearts do not submit reactions. Submission/data sources remain pending. These designs replace the earlier vertical phone prayer stack and testimonial-style message cards.
 
 ## Future submission feedback
 

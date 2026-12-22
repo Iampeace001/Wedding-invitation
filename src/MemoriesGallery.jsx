@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { sampleMemories } from './memories.js';
+import { fetchGuestPhotos } from './photos.js';
+import PhotoShare from './PhotoShare.jsx';
 import './memories-gallery.css';
 
 const wording = {
@@ -7,31 +9,44 @@ const wording = {
     intro: 'Little moments. Familiar faces. A day to remember together.',
     preview: 'A preview with sample photos. Guest memories will appear here once sharing is connected.',
     sample: 'Sample photo', view: 'View photo', close: 'Close photo',
-    previous: 'Previous', next: 'Next', of: 'of', empty: 'Our memory wall is waiting for your moments.' },
+    previous: 'Previous', next: 'Next', of: 'of', empty: 'Our memory wall is waiting for your moments.', more: 'Show more photos' },
   yo: { eyebrow: 'NÍPA OJÚ YÍN', title: 'Àwọn ìrántí tí a ṣọ́ mọ́ ọkàn',
     intro: 'Àwọn ìṣẹ̀lẹ̀ kékeré. Àwọn ojú tí a mọ̀. Ọjọ́ kan láti rántí pa pọ̀.',
     preview: 'Àwòṣe pẹ̀lú àwọn fọ́tò àpẹẹrẹ. Àwọn ìrántí àlejò yóò hàn níbí nígbà tí a bá so ìpínpín pọ̀.',
     sample: 'Fọ́tò àpẹẹrẹ', view: 'Wo fọ́tò', close: 'Tì fọ́tò náà',
-    previous: 'Tẹ́lẹ̀', next: 'Tẹ̀lé', of: 'nínú', empty: 'Odi ìrántí wa ń dúró de àwọn ìṣẹ̀lẹ̀ yín.' },
+    previous: 'Tẹ́lẹ̀', next: 'Tẹ̀lé', of: 'nínú', empty: 'Odi ìrántí wa ń dúró de àwọn ìṣẹ̀lẹ̀ yín.', more: 'Wo fọ́tò sí i' },
 };
 const textFor = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en || '';
 
 function PhotoViewer({ memories, index, setIndex, lang, onClose }) {
   const dialog = useRef(null);
+  const swipeStart = useRef(null);
+  const [direction, setDirection] = useState(0);
   const t = wording[lang];
   const memory = memories[index];
-  const move = step => setIndex(current => (current + step + memories.length) % memories.length);
+  const move = step => {
+    if (memories.length < 2) return;
+    setDirection(step >= 0 ? 1 : -1);
+    setIndex(current => (current + step + memories.length) % memories.length);
+  };
 
   useEffect(() => {
+    const el = dialog.current;
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
-    dialog.current.showModal();
+    el.showModal();
     document.body.style.overflow = 'hidden';
+    const handleCancel = event => { event.preventDefault(); onClose(); };
+    const handleKey = event => { if (event.key === 'Escape') { event.preventDefault(); onClose(); } };
+    el.addEventListener('cancel', handleCancel);
+    window.addEventListener('keydown', handleKey);
     return () => {
+      el.removeEventListener('cancel', handleCancel);
+      window.removeEventListener('keydown', handleKey);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus({ preventScroll: true });
     };
-  }, []);
+  }, [onClose]);
 
   return <dialog ref={dialog} className="memory-viewer" aria-labelledby="memory-photo-caption"
     onCancel={event => { event.preventDefault(); onClose(); }}
@@ -48,8 +63,16 @@ function PhotoViewer({ memories, index, setIndex, lang, onClose }) {
     <button type="button" className="memory-viewer-close" aria-label={t.close} onClick={onClose}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
     </button>
-    <figure>
-      <img src={memory.src} alt={textFor(memory.alt, lang)}/>
+    <figure key={memory.id} className={`memory-viewer-stage dir-${direction > 0 ? 'next' : direction < 0 ? 'prev' : 'open'}`}
+      onTouchStart={e => { const touch = e.changedTouches?.[0]; if (touch) swipeStart.current = { x: touch.clientX, y: touch.clientY }; }}
+      onTouchEnd={e => {
+        const start = swipeStart.current; swipeStart.current = null;
+        const touch = e.changedTouches?.[0];
+        if (!start || !touch) return;
+        const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) move(dx < 0 ? 1 : -1);
+      }}>
+      <img src={memory.full || memory.src} alt={textFor(memory.alt, lang)}/>
       <figcaption id="memory-photo-caption">
         <span>{textFor(memory.caption, lang) || t.view}</span>
         {memory.contributor && <small>{memory.contributor}</small>}
@@ -64,19 +87,48 @@ function PhotoViewer({ memories, index, setIndex, lang, onClose }) {
   </dialog>;
 }
 
-export default function MemoriesGallery({ lang, memories = sampleMemories }) {
-  const [selected, setSelected] = useState(null);
-  const t = wording[lang];
+const PAGE = 12;
 
-  return <section id="memories" className="memories-section section-pad" aria-labelledby="memories-title">
+export default function MemoriesGallery({ lang, samples = sampleMemories, uploadsOpen = false }) {
+  const [selected, setSelected] = useState(null);
+  const [guestPhotos, setGuestPhotos] = useState([]);
+  const [shown, setShown] = useState(PAGE);
+  const section = useRef(null);
+  const t = wording[lang];
+  const memories = [...guestPhotos, ...samples];
+
+  // Guest photos are fetched only once the wall is near the screen, then refreshed each minute while uploads are open.
+  useEffect(() => {
+    let timer = null, cancelled = false, started = false;
+    const load = () => fetchGuestPhotos().then(list => {
+      if (cancelled) return;
+      setGuestPhotos(current => {
+        const known = new Set(current.map(photo => photo.id));
+        const local = current.filter(photo => photo.local && !list.some(item => item.id === photo.id));
+        return [...local, ...list.map(photo => known.has(photo.id) ? current.find(item => item.id === photo.id) : { ...photo, isNew: current.length > 0 })];
+      });
+    }).catch(() => {});
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || started) return;
+      started = true; observer.disconnect(); load();
+      if (uploadsOpen) timer = setInterval(() => document.visibilityState === 'visible' && load(), 60000);
+    }, { rootMargin: '900px 0px' });
+    observer.observe(section.current);
+    return () => { cancelled = true; observer.disconnect(); clearInterval(timer); };
+  }, [uploadsOpen]);
+
+  const addUploaded = memory => setGuestPhotos(current => [{ ...memory, isNew: true, local: true }, ...current.filter(photo => photo.id !== memory.id)]);
+
+  return <section ref={section} id="memories" className="memories-section section-pad" aria-labelledby="memories-title">
     <div className="memories-heading reveal">
       <p className="eyebrow">{t.eyebrow}</p>
       <h2 id="memories-title">{t.title}</h2>
       <p className="memories-intro">{t.intro}</p>
       <span className="memories-ornament" aria-hidden="true">✧</span>
     </div>
-    {memories.length ? <ul className="memory-collage reveal">
-      {memories.map((memory, index) => <li className="memory-slot" key={memory.id}>
+    <PhotoShare lang={lang} open={uploadsOpen} onUploaded={addUploaded}/>
+    {memories.length ? <ul className="memory-collage">
+      {memories.slice(0, shown).map((memory, index) => <li className={`memory-slot${memory.isNew ? ' is-new' : ''}`} key={memory.id}>
         <button type="button" className="memory-print" aria-haspopup="dialog"
           aria-label={`${t.view}: ${textFor(memory.caption, lang) || textFor(memory.alt, lang)}`}
           onClick={() => setSelected(index)}>
@@ -87,11 +139,12 @@ export default function MemoriesGallery({ lang, memories = sampleMemories }) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
             </span>
           </span>
-          <span className="memory-caption">{textFor(memory.caption, lang)}</span>
+          {memory.caption && <span className="memory-caption">{textFor(memory.caption, lang)}</span>}
           {memory.contributor && <span className="memory-contributor">{memory.contributor}</span>}
         </button>
       </li>)}
     </ul> : <p className="memories-empty">{t.empty}</p>}
+    {memories.length > shown && <button type="button" className="memories-more" onClick={() => setShown(count => count + PAGE)}>{t.more}</button>}
     {memories.some(memory => memory.isSample) && <p className="memories-preview">{t.preview}</p>}
     {selected !== null && <PhotoViewer memories={memories} index={selected} setIndex={setSelected} lang={lang} onClose={() => setSelected(null)}/>}
   </section>;

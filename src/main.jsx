@@ -200,8 +200,8 @@ function App(){
             .fromTo('.gift-card',{x:0,rotateY:0,rotateZ:0,scale:1},{x:()=>{const stage=document.querySelector('.gift-stage'),pos=document.querySelector('.gift-pos'),card=document.querySelector('.gift-card');return pos.offsetLeft+pos.offsetWidth-(stage.clientWidth-card.offsetWidth)-card.offsetWidth*.43},rotateY:6,rotateZ:-1,scale:.94,ease:'none'},.28)
             .to('.gift-card',{x:()=>{const stage=document.querySelector('.gift-stage'),pos=document.querySelector('.gift-pos'),card=document.querySelector('.gift-card');return(pos.offsetLeft+pos.offsetWidth-(stage.clientWidth-card.offsetWidth)-card.offsetWidth*.43)*.88},rotateY:2,rotateZ:0,scale:.96,ease:'none'},.82)
             .fromTo('.gift-pos-screen',{opacity:.35},{opacity:1,ease:'none'},.75)
-            .fromTo('.gift-pos-idle',{autoAlpha:1},{autoAlpha:0,duration:.12,ease:'none'},1.25)
-            .fromTo('.gift-pos-account',{autoAlpha:0,y:3},{autoAlpha:1,y:0,duration:.12,ease:'none'},1.25);
+            .fromTo('.gift-pos-idle',{autoAlpha:1},{autoAlpha:0,duration:.12,ease:'none'},.28)
+            .fromTo('.gift-pos-account',{autoAlpha:0,y:3},{autoAlpha:1,y:0,duration:.12,ease:'none'},.28);
         }
         gsap.from('.rsvp-contact',{opacity:0,y:30,duration:.8,stagger:.15,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.rsvp-contacts',start:'top 90%',once:true}});
         gsap.from('.guest-card',{opacity:0,y:26,scale:.98,duration:.8,stagger:.1,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.guest-cards-grid',start:'top 90%',once:true}});
